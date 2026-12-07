@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hledání a archiv — Hoškurýr</title>
+  <link rel="icon" type="image/png" href="../../uploads/ikona-cerna-1024-ddd746.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0ABAB5',
+        'light-on-primary': '#0B0B0C',
+        'light-primary-container': '#E0F5F4',
+        'light-on-primary-container': '#05706D',
+        'light-tiffany-text': '#05706D',
+        'light-gold': '#C9A227',
+        'light-secondary': '#05706D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F4F3',
+        'light-on-secondary-container': '#0B0B0C',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8E1B1B',
+        'light-status-pickup': '#15803D',
+        'light-on-status-pickup': '#FFFFFF',
+        'light-status-pickup-container': '#E6F4EA',
+        'light-on-status-pickup-container': '#0E5A2A',
+        'light-status-transit': '#2563EB',
+        'light-on-status-transit': '#FFFFFF',
+        'light-status-transit-container': '#E8F0FE',
+        'light-on-status-transit-container': '#1846A8',
+        'light-status-ordered': '#64748B',
+        'light-on-status-ordered': '#FFFFFF',
+        'light-status-ordered-container': '#F1F5F9',
+        'light-on-status-ordered-container': '#334155',
+        'light-background': '#F7FAFA',
+        'light-on-background': '#0B0B0C',
+        'light-surface': '#F7FAFA',
+        'light-surface-dim': '#DDE7E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFA',
+        'light-surface-container': '#EFF5F5',
+        'light-surface-container-high': '#E6EFEF',
+        'light-surface-container-highest': '#DDE7E7',
+        'light-on-surface': '#0B0B0C',
+        'light-surface-variant': '#DDE7E7',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DDE7E7',
+        'dark-primary': '#0ABAB5',
+        'dark-on-primary': '#0B0B0C',
+        'dark-primary-container': '#0E3332',
+        'dark-on-primary-container': '#3FD6D0',
+        'dark-tiffany-text': '#3FD6D0',
+        'dark-gold': '#F6E3A1',
+        'dark-secondary': '#3FD6D0',
+        'dark-on-secondary': '#0B0B0C',
+        'dark-secondary-container': '#162A2A',
+        'dark-on-secondary-container': '#F7FAFA',
+        'dark-error': '#FF7A7A',
+        'dark-on-error': '#4A0A0A',
+        'dark-error-container': '#4D1616',
+        'dark-on-error-container': '#FFD6D6',
+        'dark-status-pickup': '#4ADE80',
+        'dark-on-status-pickup': '#052E16',
+        'dark-status-pickup-container': '#0B3B22',
+        'dark-on-status-pickup-container': '#86EFAC',
+        'dark-status-transit': '#7CA8FF',
+        'dark-on-status-transit': '#0A1E47',
+        'dark-status-transit-container': '#132D54',
+        'dark-on-status-transit-container': '#B3CEFF',
+        'dark-status-ordered': '#94A3B8',
+        'dark-on-status-ordered': '#0F172A',
+        'dark-status-ordered-container': '#1E293B',
+        'dark-on-status-ordered-container': '#CBD5E1',
+        'dark-background': '#0B0B0C',
+        'dark-on-background': '#F7FAFA',
+        'dark-surface': '#0B0B0C',
+        'dark-surface-dim': '#0B0B0C',
+        'dark-surface-bright': '#2A2A2E',
+        'dark-surface-container-lowest': '#161618',
+        'dark-surface-container-low': '#161618',
+        'dark-surface-container': '#1E1E22',
+        'dark-surface-container-high': '#26262B',
+        'dark-surface-container-highest': '#2A2A2E',
+        'dark-on-surface': '#F7FAFA',
+        'dark-surface-variant': '#2A2A2E',
+        'dark-on-surface-variant': '#B4B8C0',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2A2A2E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '6px',
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'page-x': '16px',
+        'nav-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-dismiss': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-dismiss': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .btn-tiffany {
+      background: linear-gradient(180deg, #3FD6D0 0%, #0ABAB5 100%);
+      color: #0B0B0C;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(10, 186, 181, 0.24);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-pridat-pill {
+      background: linear-gradient(180deg, #3FD6D0 0%, #0ABAB5 100%);
+      color: #0B0B0C;
+      border: 1px solid rgba(201, 162, 39, 0.6);
+      box-shadow: inset 0 1px 0 rgba(246, 227, 161, 0.75), 0 4px 14px rgba(10, 186, 181, 0.28);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-pridat-pill:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(246, 227, 161, 0.9), 0 6px 18px rgba(10, 186, 181, 0.4); }
+    .btn-pridat-pill:active { transform: scale(0.97); }
+    .btn-secondary-glass {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 4px rgba(11, 11, 12, 0.04);
+    }
+    html.dark .btn-secondary-glass {
+      background: rgba(22, 22, 24, 0.85);
+      border: 1px solid rgba(246, 227, 161, 0.3);
+    }
+  </style>
+  <script>
+    (function() {
+      var isDark = false;
+      try {
+        var saved = localStorage.getItem('hoskuryr-theme');
+        if (saved === 'dark') isDark = true;
+        else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      }
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-gold dark:border-dark-gold px-page-x py-xs flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjSGqH6EwE7fVcpBzjNtuujc09r4KXmVoJShzxrOOTJu5OWahB6ETKt2Gumc5N6A6Tx70jEawUR7peE8WMm1QrN1AVX6rxR-6vB8Dl2VEVYGmhbh5bLP9Jcaz6fdHGOmCjfIe22Am9t1vTGUuoZzDJGuWe435VB02xMyeVXhTXiJsaXTggX5xxKp5Kjwdnkdq5966vdnqmppXsQg7zYluJD0YsNIXiZvnrNMcxNaT-gSp-UQ5ju2nYvZA8" alt="Hoškurýr" class="h-[28px] w-auto object-contain block dark:hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBv8H111lQ2Xhe7dLAtzSgYF79zePvJB0290UyWMXgu4Jok5R21JYFDBGtLI6ordDRrxjRASbNLAeGOYC1McCHNWIGrtLJ2W_JRJbUEoTxUdwQ3lc5c5mg7qDoepdkAXF3sgfQ0L2gVYnjhmbL6Si3BO1wG2Xd_dibMWxpUSeqRc5xGck4UJ7e_4JvIeJgYcc7PqDL-wVWnpMbWysASo8G8z50GjQYxaXTt9k-Du7YahIQ64hf36AwcUQfK" alt="Hoškurýr" class="h-[28px] w-auto object-contain hidden dark:block">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums truncate">Archiv · 8</span>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Přepnout světlý a tmavý režim" class="btn-secondary-glass inline-flex items-center justify-center w-[44px] h-[44px] shrink-0 rounded-DEFAULT text-light-on-surface dark:text-dark-on-surface">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="#0ABAB5" fill-opacity="0.22" stroke="#0B0B0C" stroke-width="1.6" class="dark:stroke-[#F7FAFA]"></circle>
+          <path d="M12 4A8 8 0 0 1 12 20V4Z" fill="#C9A227"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Search (fixed icon spacing pl-[44px]) & 44px Filter Chips -->
+    <section class="px-page-x py-sm flex flex-col gap-xs">
+      <label class="flex flex-col gap-xs w-full">
+        <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Hledat v archivu</span>
+        <div class="relative flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="absolute left-md pointer-events-none">
+            <circle cx="11" cy="11" r="6.5" fill="#0ABAB5" fill-opacity="0.2" stroke="#0B0B0C" stroke-width="1.6" class="dark:stroke-[#F7FAFA]"></circle>
+            <path d="M16 16L20 20" stroke="#C9A227" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <input id="archive-search" type="search" placeholder="Hledat e-shop, zboží, místo…" class="w-full min-h-[44px] pl-[44px] pr-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+        </div>
+      </label>
+
+      <div class="flex items-center gap-xs overflow-x-auto pb-micro">
+        <button aria-pressed="false" type="button" class="archive-chip inline-flex items-center gap-xs min-h-[44px] px-md shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Dopravce</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+        <button aria-pressed="false" type="button" class="archive-chip inline-flex items-center gap-xs min-h-[44px] px-md shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">E-shop</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+        <button aria-pressed="false" type="button" class="archive-chip inline-flex items-center gap-xs min-h-[44px] px-md shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Místo</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+        <button aria-pressed="false" type="button" class="archive-chip inline-flex items-center gap-xs min-h-[44px] px-md shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Období</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Archived Monthly Cards (18px radius) -->
+    <main class="flex-1 px-page-x flex flex-col gap-sm">
+
+      <!-- Prosinec 2026 -->
+      <section aria-labelledby="month-dec" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+        <div class="px-md py-xs bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <h2 id="month-dec" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-md">Prosinec 2026</span>
+          </h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 zásilky</span>
+        </div>
+
+        <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Alza.cz · Baterie AA Eneloop</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Zásilkovna · Z-BOX Třída Míru</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3. 12.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Knihobot · Stopařův průvodce</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Balíkovna · Pošta Pardubice 2</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2. 12.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Datart · Filtr do konvice Brita</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">PPL · Parcelbox Palackého</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1. 12.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Listopad 2026 -->
+      <section aria-labelledby="month-nov" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+        <div class="px-md py-xs bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <h2 id="month-nov" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-md">Listopad 2026</span>
+          </h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5 zásilek</span>
+        </div>
+
+        <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Decathlon · Termotriko merino</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">DPD · Pickup Nám. Republiky</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">28. 11.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">CZC.cz · Podložka pod myš</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Zásilkovna · Pernštýnská 42</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">21. 11.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Grizly.cz · Mandle pražené 1 kg</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Balíkovna · Box Polabiny</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14. 11.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Lékárna.cz · Vitamin D3</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">PPL · Výdejna Dukelská</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">9. 11.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+
+          <li class="archive-item flex items-center justify-between gap-sm px-md py-xs min-h-[48px]">
+            <div class="min-w-0 flex-1">
+              <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Muziker · Trsátka Dunlop</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Zásilkovna · Z-BOX Třída Míru</div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3. 11.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted-Glass Rounded Bottom Navigation -->
+    <nav aria-label="Hlavní navigace" class="fixed bottom-sm left-page-x right-page-x z-20 max-w-[416px] mx-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md px-md h-[60px] flex items-center justify-between gap-sm shadow-sm">
+      <a href="../prehled/Prehled.html" class="inline-flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8L12 3.5L20 8V16.5L12 21L4 16.5V8Z" fill="#0B0B0C" fill-opacity="0.08" stroke="#475569" stroke-width="1.5" class="dark:stroke-[#B4B8C0]"></path>
+          <path d="M12 3.5L20 8L12 12.5L4 8L12 3.5Z" stroke="#C9A227" stroke-width="1.5"></path>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Přehled</span>
+      </a>
+
+      <a href="../hledani-a-archiv/HledaniAArchiv.html" aria-current="page" class="inline-flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-sm border-t-2 border-light-gold dark:border-dark-gold text-light-tiffany-text dark:text-dark-tiffany-text">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="14" rx="3" fill="#0ABAB5" fill-opacity="0.25" stroke="#05706D" stroke-width="1.5" class="dark:stroke-[#3FD6D0]"></rect>
+          <path d="M3 6H21" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"></path>
+          <path d="M9.5 12H14.5" stroke="#05706D" stroke-width="1.6" stroke-linecap="round" class="dark:stroke-[#3FD6D0]"></path>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Archiv</span>
+      </a>
+
+      <a href="../pridat-zasilku/PridatZasilku.html" class="btn-pridat-pill inline-flex items-center justify-center gap-xs min-h-[44px] px-lg rounded-full font-label text-label-md">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="#0B0B0C" fill-opacity="0.1"></circle>
+          <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#0B0B0C" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="label-md">Přidat</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function() {
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('hoskuryr-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+
+      var searchInput = document.getElementById('archive-search');
+      var items = document.querySelectorAll('.archive-item');
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          var q = searchInput.value.toLowerCase().trim();
+          items.forEach(function(item) {
+            var text = item.textContent.toLowerCase();
+            if (!q || text.indexOf(q) !== -1) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      var chips = document.querySelectorAll('.archive-chip');
+      chips.forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          chip.classList.toggle('btn-tiffany', !pressed);
+          chip.classList.toggle('border', pressed);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail zásilky — Hoškurýr</title>
+  <link rel="icon" type="image/png" href="../../uploads/ikona-cerna-1024-ddd746.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0ABAB5',
+        'light-on-primary': '#0B0B0C',
+        'light-primary-container': '#E0F5F4',
+        'light-on-primary-container': '#05706D',
+        'light-tiffany-text': '#05706D',
+        'light-gold': '#C9A227',
+        'light-secondary': '#05706D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F4F3',
+        'light-on-secondary-container': '#0B0B0C',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8E1B1B',
+        'light-status-pickup': '#15803D',
+        'light-on-status-pickup': '#FFFFFF',
+        'light-status-pickup-container': '#E6F4EA',
+        'light-on-status-pickup-container': '#0E5A2A',
+        'light-status-transit': '#2563EB',
+        'light-on-status-transit': '#FFFFFF',
+        'light-status-transit-container': '#E8F0FE',
+        'light-on-status-transit-container': '#1846A8',
+        'light-status-ordered': '#64748B',
+        'light-on-status-ordered': '#FFFFFF',
+        'light-status-ordered-container': '#F1F5F9',
+        'light-on-status-ordered-container': '#334155',
+        'light-background': '#F7FAFA',
+        'light-on-background': '#0B0B0C',
+        'light-surface': '#F7FAFA',
+        'light-surface-dim': '#DDE7E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFA',
+        'light-surface-container': '#EFF5F5',
+        'light-surface-container-high': '#E6EFEF',
+        'light-surface-container-highest': '#DDE7E7',
+        'light-on-surface': '#0B0B0C',
+        'light-surface-variant': '#DDE7E7',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DDE7E7',
+        'dark-primary': '#0ABAB5',
+        'dark-on-primary': '#0B0B0C',
+        'dark-primary-container': '#0E3332',
+        'dark-on-primary-container': '#3FD6D0',
+        'dark-tiffany-text': '#3FD6D0',
+        'dark-gold': '#F6E3A1',
+        'dark-secondary': '#3FD6D0',
+        'dark-on-secondary': '#0B0B0C',
+        'dark-secondary-container': '#162A2A',
+        'dark-on-secondary-container': '#F7FAFA',
+        'dark-error': '#FF7A7A',
+        'dark-on-error': '#4A0A0A',
+        'dark-error-container': '#4D1616',
+        'dark-on-error-container': '#FFD6D6',
+        'dark-status-pickup': '#4ADE80',
+        'dark-on-status-pickup': '#052E16',
+        'dark-status-pickup-container': '#0B3B22',
+        'dark-on-status-pickup-container': '#86EFAC',
+        'dark-status-transit': '#7CA8FF',
+        'dark-on-status-transit': '#0A1E47',
+        'dark-status-transit-container': '#132D54',
+        'dark-on-status-transit-container': '#B3CEFF',
+        'dark-status-ordered': '#94A3B8',
+        'dark-on-status-ordered': '#0F172A',
+        'dark-status-ordered-container': '#1E293B',
+        'dark-on-status-ordered-container': '#CBD5E1',
+        'dark-background': '#0B0B0C',
+        'dark-on-background': '#F7FAFA',
+        'dark-surface': '#0B0B0C',
+        'dark-surface-dim': '#0B0B0C',
+        'dark-surface-bright': '#2A2A2E',
+        'dark-surface-container-lowest': '#161618',
+        'dark-surface-container-low': '#161618',
+        'dark-surface-container': '#1E1E22',
+        'dark-surface-container-high': '#26262B',
+        'dark-surface-container-highest': '#2A2A2E',
+        'dark-on-surface': '#F7FAFA',
+        'dark-surface-variant': '#2A2A2E',
+        'dark-on-surface-variant': '#B4B8C0',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2A2A2E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '6px',
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'page-x': '16px',
+        'nav-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-dismiss': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-dismiss': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .btn-tiffany {
+      background: linear-gradient(180deg, #3FD6D0 0%, #0ABAB5 100%);
+      color: #0B0B0C;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(10, 186, 181, 0.24);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-tiffany:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px rgba(10, 186, 181, 0.36); }
+    .btn-tiffany:active:not(:disabled) { transform: scale(0.97); }
+    .btn-tiffany:focus-visible { outline: 2px solid #0ABAB5; outline-offset: 2px; }
+
+    .btn-pridat-pill {
+      background: linear-gradient(180deg, #3FD6D0 0%, #0ABAB5 100%);
+      color: #0B0B0C;
+      border: 1px solid rgba(201, 162, 39, 0.6);
+      box-shadow: inset 0 1px 0 rgba(246, 227, 161, 0.75), 0 4px 14px rgba(10, 186, 181, 0.28);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-pridat-pill:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(246, 227, 161, 0.9), 0 6px 18px rgba(10, 186, 181, 0.4); }
+    .btn-pridat-pill:active { transform: scale(0.97); }
+
+    .btn-secondary-glass {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 4px rgba(11, 11, 12, 0.04);
+      transition: transform 120ms ease-out;
+    }
+    html.dark .btn-secondary-glass {
+      background: rgba(22, 22, 24, 0.85);
+      border: 1px solid rgba(246, 227, 161, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .btn-secondary-glass:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-secondary-glass:active:not(:disabled) { transform: scale(0.97); }
+  </style>
+  <script>
+    (function() {
+      var isDark = false;
+      try {
+        var saved = localStorage.getItem('hoskuryr-theme');
+        if (saved === 'dark') isDark = true;
+        else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      }
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-gold dark:border-dark-gold px-xs py-xs flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs min-w-0">
+        <a href="../prehled/Prehled.html" aria-label="Zpět na přehled" class="inline-flex items-center justify-center w-[44px] h-[44px] shrink-0 rounded-DEFAULT text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-[#F7FAFA]"></path>
+          </svg>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">
+          <span data-design-text-token="headline-md">Detail zásilky</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-xs pr-sm">
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-status-pickup-container dark:bg-dark-status-pickup-container text-light-on-status-pickup-container dark:text-dark-on-status-pickup-container font-label text-label-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 8.5L12 4L20 8.5V16.5L12 21L4 16.5V8.5Z" fill="#0ABAB5" fill-opacity="0.25" stroke="#15803D" stroke-width="1.6" class="dark:stroke-[#4ADE80]"></path>
+            <path d="M12 4L20 8.5L12 13L4 8.5L12 4Z" fill="#C9A227" fill-opacity="0.7"></path>
+          </svg>
+          <span data-design-text-token="label-sm">K vyzvednutí</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-x pt-sm flex flex-col gap-sm">
+
+      <!-- Pickup Code Card (18px radius + gold accent frame + Kopírovat + Ukázat kód) -->
+      <section class="p-md rounded-lg border border-light-gold dark:border-dark-gold bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+        <div class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kód pro vyzvednutí</span>
+          <span id="pickup-code" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-status-pickup dark:text-dark-status-pickup tabular-nums">482 910</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button id="copy-code-btn" type="button" class="btn-secondary-glass inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-DEFAULT text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="11" height="12" rx="2" fill="#0ABAB5" fill-opacity="0.22" stroke="#0B0B0C" stroke-width="1.5" class="dark:stroke-dark-on-surface"></rect>
+              <path d="M5 15V5C5 4.4 5.4 4 6 4H15" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span id="copy-label" data-design-text-token="label-sm">Kopírovat</span>
+          </button>
+          <button id="show-code-btn" type="button" class="btn-tiffany inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-DEFAULT font-label text-label-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 9V5H8M16 5H20V9M20 15V19H16M8 19H4V15" stroke="#0B0B0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <rect x="9" y="9" width="6" height="6" rx="1" fill="#0B0B0C"></rect>
+            </svg>
+            <span data-design-text-token="label-sm">Ukázat kód</span>
+          </button>
+        </div>
+
+        <div class="px-sm py-xs rounded-sm bg-light-error-container dark:bg-dark-error-container flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container dark:text-dark-on-error-container">Vyzvednout do zítra 8. 12.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-error-container dark:text-dark-on-error-container tabular-nums">zbývá 1 den</span>
+        </div>
+      </section>
+
+      <!-- Pickup Place Card (18px radius) -->
+      <section class="p-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-start justify-between gap-md">
+        <div class="flex items-start gap-sm min-w-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-micro" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" fill="#0ABAB5" fill-opacity="0.22" stroke="#0B0B0C" stroke-width="1.5" class="dark:stroke-[#F7FAFA]"></rect>
+            <path d="M4 10H20M12 10V20" stroke="#C9A227" stroke-width="1.5"></path>
+          </svg>
+          <div class="flex flex-col gap-micro min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Výdejní místo · Zásilkovna</span>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="title-md">Z-BOX Třída Míru</span>
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Třída Míru 2670, 530 02 Pardubice</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Otevřeno: Po–Ne 0:00–24:00 (nonstop)</p>
+          </div>
+        </div>
+        <a href="#navigovat" class="btn-tiffany inline-flex items-center justify-center gap-xs min-h-[44px] px-md shrink-0 rounded-DEFAULT font-label text-label-md">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 11L20 4L13 20L11 13L4 11Z" fill="#C9A227" fill-opacity="0.65" stroke="#0B0B0C" stroke-width="1.6" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="label-md">Navigovat</span>
+        </a>
+      </section>
+
+      <!-- Order & Parcel Details Card (18px radius) -->
+      <section aria-label="Údaje o zásilce" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+        <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="flex items-baseline justify-between gap-md px-md py-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">E-shop</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface text-right">Alza.cz</span>
+          </li>
+          <li class="flex items-baseline justify-between gap-md px-md py-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Zboží</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-right">USB-C kabel 2m, Nabíječka GaN 65W</span>
+          </li>
+          <li class="flex items-baseline justify-between gap-md px-md py-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Číslo objednávky</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">2026-884192</span>
+          </li>
+          <li class="flex items-baseline justify-between gap-md px-md py-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Sledovací číslo</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">Z 4829 1034 881</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Vertical Timeline Card (18px radius) -->
+      <section class="p-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-md">
+          <span data-design-text-token="label-md">Průběh doručení</span>
+        </h2>
+
+        <ol class="relative space-y-sm pl-xl border-l border-light-outline-variant dark:border-dark-outline-variant ml-sm">
+          <li class="relative">
+            <span class="absolute -left-2xl top-xs w-[8px] h-[8px] rounded-full bg-light-status-pickup dark:bg-dark-status-pickup" aria-hidden="true"></span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-status-pickup dark:text-dark-status-pickup">K vyzvednutí</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">6. 12. · 14:18</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Uloženo do Z-BOXu Třída Míru</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-2xl top-xs w-[8px] h-[8px] rounded-full bg-light-status-transit dark:bg-dark-status-transit" aria-hidden="true"></span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Odesláno</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5. 12. · 18:40</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Předáno dopravci Zásilkovna</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-2xl top-xs w-[8px] h-[8px] rounded-full bg-light-status-ordered dark:bg-dark-status-ordered" aria-hidden="true"></span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Objednáno</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4. 12. · 20:12</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Potvrzení z e-mailu Alza.cz</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-2xl top-xs w-[8px] h-[8px] rounded-full border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface" aria-hidden="true"></span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vyzvednuto</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">—</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Full-Screen "Ukázat kód" Mode Overlay -->
+    <div id="fullscreen-code-modal" role="dialog" aria-modal="true" aria-label="Kód pro vyzvednutí na celou obrazovku" class="hidden fixed inset-0 z-40 bg-light-on-surface dark:bg-dark-surface text-light-surface dark:text-dark-on-surface flex flex-col items-center justify-center p-xl text-center gap-lg">
+      <button id="close-code-btn" type="button" aria-label="Zavřít" class="absolute top-md right-md inline-flex items-center justify-center w-[48px] h-[48px] rounded-full border border-light-gold dark:border-dark-gold text-light-surface dark:text-dark-on-surface">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-tiffany-text">Zásilkovna · Z-BOX Třída Míru</span>
+      <div class="px-xl py-lg rounded-lg border-2 border-light-gold dark:border-dark-gold bg-dark-surface-container">
+        <span class="font-mono text-[44px] font-bold tracking-[4px] text-dark-status-pickup tabular-nums">482 910</span>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Alza.cz · USB-C kabel 2m + 1 další</p>
+    </div>
+
+    <!-- Floating Frosted-Glass Rounded Bottom Navigation -->
+    <nav aria-label="Hlavní navigace" class="fixed bottom-sm left-page-x right-page-x z-20 max-w-[416px] mx-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md px-md h-[60px] flex items-center justify-between gap-sm shadow-sm">
+      <a href="../prehled/Prehled.html" class="inline-flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8L12 3.5L20 8V16.5L12 21L4 16.5V8Z" fill="#0B0B0C" fill-opacity="0.08" stroke="#475569" stroke-width="1.5" class="dark:stroke-[#B4B8C0]"></path>
+          <path d="M12 3.5L20 8L12 12.5L4 8L12 3.5Z" stroke="#C9A227" stroke-width="1.5"></path>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Přehled</span>
+      </a>
+
+      <a href="../hledani-a-archiv/HledaniAArchiv.html" class="inline-flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="14" rx="3" fill="#0B0B0C" fill-opacity="0.08" stroke="#475569" stroke-width="1.5" class="dark:stroke-[#B4B8C0]"></rect>
+          <path d="M3 6H21" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"></path>
+          <path d="M9.5 12H14.5" stroke="#05706D" stroke-width="1.6" stroke-linecap="round" class="dark:stroke-[#3FD6D0]"></path>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Archiv</span>
+      </a>
+
+      <a href="../pridat-zasilku/PridatZasilku.html" class="btn-pridat-pill inline-flex items-center justify-center gap-xs min-h-[44px] px-lg rounded-full font-label text-label-md">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="#0B0B0C" fill-opacity="0.1"></circle>
+          <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#0B0B0C" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="label-md">Přidat</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function() {
+      var copyBtn = document.getElementById('copy-code-btn');
+      var copyLabel = document.getElementById('copy-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('482910').catch(function() {});
+          }
+          copyLabel.textContent = 'Zkopírováno';
+          setTimeout(function() { copyLabel.textContent = 'Kopírovat'; }, 1800);
+        });
+      }
+
+      var showBtn = document.getElementById('show-code-btn');
+      var closeBtn = document.getElementById('close-code-btn');
+      var modal = document.getElementById('fullscreen-code-modal');
+      if (showBtn && closeBtn && modal) {
+        showBtn.addEventListener('click', function() { modal.classList.remove('hidden'); });
+        closeBtn.addEventListener('click', function() { modal.classList.add('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,8 @@
+{
+ "01-alza-objednavka.txt": {"event_type":"objednano","carrier":"Alza","delivery_type":"box","order_numbers":["1000000001"],"items_count":1},
+ "02-alza-pripraveno.txt": {"event_type":"k_vyzvednuti","order_numbers":["1000000001"],"pickup_code":"111222","deadline":"2026-11-23T23:59:00+01:00"},
+ "03-zasilkovna-pripraveno.txt": {"event_type":"k_vyzvednuti","carrier":"Zásilkovna","tracking_numbers":["Z1000000001"],"pickup_code":"123456","deadline":"2026-12-07T23:59:00+01:00"},
+ "04-ppl-prevzato.txt": {"event_type":"na_ceste","carrier":"PPL","tracking_numbers":["70000000001"],"pickup_code":"333444","deadline":null},
+ "05-allegro-kuryr.txt": {"event_type":"dorucuje_kuryr","delivery_type":"kuryr","tracking_numbers":["A000000001"],"pickup_code":null},
+ "06-dhl-nemecky.txt": {"event_type":"na_ceste","carrier":"DHL","delivery_type":"kuryr","tracking_numbers":["CR000000000DE"],"pickup_address":null}
+}

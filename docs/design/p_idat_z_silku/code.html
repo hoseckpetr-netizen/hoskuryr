@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Přidat zásilku — Hoškurýr</title>
+  <link rel="icon" type="image/png" href="../../uploads/ikona-cerna-1024-ddd746.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0ABAB5',
+        'light-on-primary': '#0B0B0C',
+        'light-primary-container': '#E0F5F4',
+        'light-on-primary-container': '#05706D',
+        'light-tiffany-text': '#05706D',
+        'light-gold': '#C9A227',
+        'light-secondary': '#05706D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F4F3',
+        'light-on-secondary-container': '#0B0B0C',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8E1B1B',
+        'light-status-pickup': '#15803D',
+        'light-on-status-pickup': '#FFFFFF',
+        'light-status-pickup-container': '#E6F4EA',
+        'light-on-status-pickup-container': '#0E5A2A',
+        'light-status-transit': '#2563EB',
+        'light-on-status-transit': '#FFFFFF',
+        'light-status-transit-container': '#E8F0FE',
+        'light-on-status-transit-container': '#1846A8',
+        'light-status-ordered': '#64748B',
+        'light-on-status-ordered': '#FFFFFF',
+        'light-status-ordered-container': '#F1F5F9',
+        'light-on-status-ordered-container': '#334155',
+        'light-background': '#F7FAFA',
+        'light-on-background': '#0B0B0C',
+        'light-surface': '#F7FAFA',
+        'light-surface-dim': '#DDE7E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFA',
+        'light-surface-container': '#EFF5F5',
+        'light-surface-container-high': '#E6EFEF',
+        'light-surface-container-highest': '#DDE7E7',
+        'light-on-surface': '#0B0B0C',
+        'light-surface-variant': '#DDE7E7',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DDE7E7',
+        'dark-primary': '#0ABAB5',
+        'dark-on-primary': '#0B0B0C',
+        'dark-primary-container': '#0E3332',
+        'dark-on-primary-container': '#3FD6D0',
+        'dark-tiffany-text': '#3FD6D0',
+        'dark-gold': '#F6E3A1',
+        'dark-secondary': '#3FD6D0',
+        'dark-on-secondary': '#0B0B0C',
+        'dark-secondary-container': '#162A2A',
+        'dark-on-secondary-container': '#F7FAFA',
+        'dark-error': '#FF7A7A',
+        'dark-on-error': '#4A0A0A',
+        'dark-error-container': '#4D1616',
+        'dark-on-error-container': '#FFD6D6',
+        'dark-status-pickup': '#4ADE80',
+        'dark-on-status-pickup': '#052E16',
+        'dark-status-pickup-container': '#0B3B22',
+        'dark-on-status-pickup-container': '#86EFAC',
+        'dark-status-transit': '#7CA8FF',
+        'dark-on-status-transit': '#0A1E47',
+        'dark-status-transit-container': '#132D54',
+        'dark-on-status-transit-container': '#B3CEFF',
+        'dark-status-ordered': '#94A3B8',
+        'dark-on-status-ordered': '#0F172A',
+        'dark-status-ordered-container': '#1E293B',
+        'dark-on-status-ordered-container': '#CBD5E1',
+        'dark-background': '#0B0B0C',
+        'dark-on-background': '#F7FAFA',
+        'dark-surface': '#0B0B0C',
+        'dark-surface-dim': '#0B0B0C',
+        'dark-surface-bright': '#2A2A2E',
+        'dark-surface-container-lowest': '#161618',
+        'dark-surface-container-low': '#161618',
+        'dark-surface-container': '#1E1E22',
+        'dark-surface-container-high': '#26262B',
+        'dark-surface-container-highest': '#2A2A2E',
+        'dark-on-surface': '#F7FAFA',
+        'dark-surface-variant': '#2A2A2E',
+        'dark-on-surface-variant': '#B4B8C0',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2A2A2E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '6px',
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'page-x': '16px',
+        'nav-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-dismiss': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-dismiss': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .btn-tiffany {
+      background: linear-gradient(180deg, #3FD6D0 0%, #0ABAB5 100%);
+      color: #0B0B0C;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(10, 186, 181, 0.28);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-tiffany:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px rgba(10, 186, 181, 0.4); }
+    .btn-tiffany:active:not(:disabled) { transform: scale(0.97); }
+    .btn-tiffany:focus-visible { outline: 2px solid #0ABAB5; outline-offset: 2px; }
+  </style>
+  <script>
+    (function() {
+      var isDark = false;
+      try {
+        var saved = localStorage.getItem('hoskuryr-theme');
+        if (saved === 'dark') isDark = true;
+        else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      }
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-gold dark:border-dark-gold px-xs py-xs flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs min-w-0">
+        <a href="../prehled/Prehled.html" aria-label="Zrušit a vrátit se na přehled" class="inline-flex items-center justify-center w-[44px] h-[44px] shrink-0 rounded-DEFAULT text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" class="dark:stroke-[#F7FAFA]"></path>
+          </svg>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">
+          <span data-design-text-token="headline-md">Přidat zásilku</span>
+        </h1>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pr-md">Ruční zadání</span>
+    </header>
+
+    <!-- Manual Form inside 18px rounded card -->
+    <main class="flex-1 px-page-x py-md">
+      <form id="add-parcel-form" class="p-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-md" action="../prehled/Prehled.html">
+
+        <!-- E-shop -->
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">E-shop</span>
+          <input type="text" required placeholder="např. Alza.cz, Knihobot" class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+        </label>
+
+        <!-- Zboží -->
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Zboží</span>
+          <input type="text" required placeholder="např. Bezdrátová myš Logitech" class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+        </label>
+
+        <!-- Dopravce (pill chips) -->
+        <fieldset class="flex flex-col gap-xs">
+          <legend class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-xs">
+            <span data-design-text-token="label-md">Dopravce</span>
+          </legend>
+          <div class="grid grid-cols-4 gap-xs">
+            <label class="cursor-pointer">
+              <input type="radio" name="carrier" value="Zásilkovna" checked class="peer sr-only">
+              <span class="flex items-center justify-center min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary peer-checked:text-light-on-primary dark:peer-checked:text-dark-on-primary peer-checked:border-light-primary dark:peer-checked:border-dark-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Zásilkovna</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="carrier" value="Balíkovna" class="peer sr-only">
+              <span class="flex items-center justify-center min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary peer-checked:text-light-on-primary dark:peer-checked:text-dark-on-primary peer-checked:border-light-primary dark:peer-checked:border-dark-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Balíkovna</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="carrier" value="PPL" class="peer sr-only">
+              <span class="flex items-center justify-center min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary peer-checked:text-light-on-primary dark:peer-checked:text-dark-on-primary peer-checked:border-light-primary dark:peer-checked:border-dark-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">PPL</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="carrier" value="DPD" class="peer sr-only">
+              <span class="flex items-center justify-center min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary peer-checked:text-light-on-primary dark:peer-checked:text-dark-on-primary peer-checked:border-light-primary dark:peer-checked:border-dark-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">DPD</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Sledovací číslo -->
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Sledovací číslo</span>
+          <input type="text" placeholder="např. Z 4829 1034 881" class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+        </label>
+
+        <!-- Místo vyzvednutí -->
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Místo vyzvednutí</span>
+          <input type="text" placeholder="např. Z-BOX Třída Míru, Pardubice" class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+        </label>
+
+        <!-- Kód & Vyzvednout do -->
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Kód</span>
+            <input type="text" placeholder="482 910" class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Vyzvednout do</span>
+            <input type="text" placeholder="12. 12." class="w-full min-h-[44px] px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Stav (pill chips with duotone icons) -->
+        <fieldset class="flex flex-col gap-xs">
+          <legend class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-xs">
+            <span data-design-text-token="label-md">Stav</span>
+          </legend>
+          <div class="grid grid-cols-3 gap-xs">
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="pickup" class="peer sr-only">
+              <span class="flex items-center justify-center gap-micro min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-status-pickup-container dark:peer-checked:bg-dark-status-pickup-container peer-checked:text-light-on-status-pickup-container dark:peer-checked:text-dark-on-status-pickup-container peer-checked:border-light-status-pickup dark:peer-checked:border-dark-status-pickup transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">K vyzvednutí</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="transit" checked class="peer sr-only">
+              <span class="flex items-center justify-center gap-micro min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-status-transit-container dark:peer-checked:bg-dark-status-transit-container peer-checked:text-light-on-status-transit-container dark:peer-checked:text-dark-on-status-transit-container peer-checked:border-light-status-transit dark:peer-checked:border-dark-status-transit transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Na cestě</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="ordered" class="peer sr-only">
+              <span class="flex items-center justify-center gap-micro min-h-[44px] px-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm peer-checked:bg-light-status-ordered-container dark:peer-checked:bg-dark-status-ordered-container peer-checked:text-light-on-status-ordered-container dark:peer-checked:text-dark-on-status-ordered-container peer-checked:border-light-status-ordered dark:peer-checked:border-dark-status-ordered transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Objednáno</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Submit -->
+        <div class="pt-sm">
+          <button type="submit" class="btn-tiffany w-full inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full font-label text-label-md">
+            <span data-design-text-token="label-md">Uložit zásilku</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+
+</body></html>

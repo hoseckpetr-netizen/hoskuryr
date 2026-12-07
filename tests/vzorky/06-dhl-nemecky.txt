@@ -1,0 +1,10 @@
+---------- Původní e‑mail ----------
+Od: Obchod <versand@example.de>
+Komu: uzivatel@example.com
+Datum: 15. 9. 2026 18:13:17
+Předmět: Ihre Bestellung
+
+Ihre Paketnummer lautet: CR000000000DE
+https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html?piececode=CR000000000DE
+Das Paket wurde an folgende Adresse versandt:
+Max Muster, Musterstr. 1, 530 03 Pardubice

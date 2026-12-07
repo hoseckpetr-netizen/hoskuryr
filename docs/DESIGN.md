@@ -1,0 +1,21 @@
+# Vzhled
+Předloha rozložení: docs/design/ (snímky nebo export ze Stitche). Když se liší od tohoto souboru, platí tento soubor.
+Styl: velmi kompaktní, moderní, aspoň 6–7 zásilek na obrazovce telefonu.
+
+## Barvy
+Tiffany #0ABAB5 (primární tlačítka, aktivní prvky) · tmavá tiffany #05706D (text na světlé) · světlá tiffany #3FD6D0 (text na tmavé)
+Černá #0B0B0C · zlatá #C9A227 (jen drobné akcenty) · světlá zlatá #F6E3A1
+Světlý režim: pozadí #F7FAFA, plochy #FFFFFF, linky #DDE7E7. Tmavý: pozadí #0B0B0C, plochy #161618, linky #2A2A2E.
+Na tiffany tlačítku je černý text. Kontrast textu aspoň 4,5:1.
+
+## Stavy (barva vždy spolu s ikonou nebo textem)
+K vyzvednutí #15803D / tmavý #4ADE80 · Na cestě #2563EB / #7CA8FF · Objednáno #64748B / #94A3B8 · Urgentní a po lhůtě #C62828 / #FF7A7A
+
+## Tvary a efekty
+Rádius tlačítek a polí 14 px, karty sekcí 18 px. Plovoucí spodní lišta s efektem matného skla.
+Primární tlačítko: přechod #3FD6D0→#0ABAB5, jemný stín; stisk scale 0.97; viditelný focus. Dotykové plochy min. 44 px.
+Ikony: vícebarevné duotónové (tiffany, černá, zlatá), jako vlastní SVG komponenty.
+Respektuj prefers-reduced-motion.
+
+## Logo
+Soubory v assets/ jsou hotové, nepřekresluj je. assets/web/ patří do public/. assets/animace/hoskuryr-uvod-*.svg při startu, hoskuryr-nacitani.svg při čekání. Písmo: Plus Jakarta Sans.
