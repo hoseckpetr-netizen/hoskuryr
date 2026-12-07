@@ -1,0 +1,192 @@
+// Ukázková data: všechno je vymyšlené (obchody, adresy, kódy, telefony).
+import type { Shipment } from './types'
+
+const DAY = 86_400_000
+const now = Date.now()
+const at = (days: number, h = 12, m = 0) => {
+  const d = new Date(now + days * DAY)
+  d.setHours(h, m, 0, 0)
+  return d.toISOString()
+}
+const deadline = (days: number) => at(days, 23, 59)
+
+type Seed = Omit<
+  Shipment,
+  'currency' | 'order_numbers' | 'tracking_numbers' | 'pickup_lat' | 'pickup_lng' | 'opening_hours' | 'courier_phone' | 'needs_review' | 'source' | 'picked_up_at' | 'expected_delivery' | 'pickup_deadline' | 'pickup_name' | 'pickup_address' | 'pickup_code' | 'total_price'
+> &
+  Partial<Shipment>
+
+const mk = (s: Seed): Shipment => ({
+  currency: 'CZK',
+  order_numbers: [],
+  tracking_numbers: [],
+  pickup_lat: null,
+  pickup_lng: null,
+  opening_hours: '',
+  courier_phone: null,
+  needs_review: false,
+  source: 'email',
+  picked_up_at: null,
+  expected_delivery: null,
+  pickup_deadline: null,
+  pickup_name: '',
+  pickup_address: '',
+  pickup_code: '',
+  total_price: null,
+  ...s,
+})
+
+export const demoShipments = (): Shipment[] => [
+  mk({
+    id: 'd1',
+    shop: 'Obchod Alfa',
+    items: [{ name: 'USB-C kabel 2 m', qty: 1, price: 199 }, { name: 'Nabíječka 65 W', qty: 1, price: 790 }],
+    total_price: 989,
+    carrier: 'Zásilkovna',
+    delivery_type: 'box',
+    order_numbers: ['2026-100001'],
+    tracking_numbers: ['Z1000000001'],
+    status: 'k_vyzvednuti',
+    pickup_name: 'Z-BOX Ukázková',
+    pickup_address: 'Ukázková 12, 500 00 Městečko',
+    pickup_lat: 50.0,
+    pickup_lng: 15.7,
+    opening_hours: 'Po–Ne 0:00–24:00 (nonstop)',
+    pickup_code: '482910',
+    pickup_deadline: deadline(1),
+    created_at: at(-3),
+    events: [
+      { type: 'k_vyzvednuti', at: at(-1, 14, 18), summary: 'Uloženo do Z-BOXu Ukázková' },
+      { type: 'na_ceste', at: at(-2, 18, 40), summary: 'Předáno dopravci Zásilkovna' },
+      { type: 'objednano', at: at(-3, 20, 12), summary: 'Potvrzení objednávky z e-mailu' },
+    ],
+  }),
+  mk({
+    id: 'd2',
+    shop: 'Knihy Beta',
+    items: [{ name: 'Projekt Ukázka', qty: 1, price: 349 }],
+    total_price: 349,
+    carrier: 'Balíkovna',
+    delivery_type: 'vydejni_misto',
+    order_numbers: ['B-77001'],
+    status: 'k_vyzvednuti',
+    pickup_name: 'Pošta Městečko 2',
+    pickup_address: 'Náměstí 5, 500 00 Městečko',
+    pickup_lat: 50.001,
+    pickup_lng: 15.701,
+    opening_hours: 'Po–Pá 8:00–17:00, So 8:00–11:00',
+    pickup_code: '731900',
+    pickup_deadline: deadline(2),
+    created_at: at(-5),
+    events: [
+      { type: 'k_vyzvednuti', at: at(-1, 9, 5), summary: 'Připraveno k vyzvednutí na poště' },
+      { type: 'objednano', at: at(-5, 19, 30), summary: 'Potvrzení objednávky z e-mailu' },
+    ],
+  }),
+  mk({
+    id: 'd3',
+    shop: 'Sport Gama',
+    items: [{ name: 'Běžecké rukavice', qty: 1, price: 450 }],
+    total_price: 450,
+    carrier: 'PPL',
+    delivery_type: 'vydejni_misto',
+    order_numbers: ['SG-5521'],
+    tracking_numbers: ['70000000002'],
+    status: 'k_vyzvednuti',
+    pickup_name: 'Parcelbox Palackého',
+    pickup_address: 'Palackého 3, 500 00 Městečko',
+    pickup_lat: 50.002,
+    pickup_lng: 15.702,
+    opening_hours: 'nonstop',
+    pickup_code: '904118',
+    pickup_deadline: deadline(5),
+    created_at: at(-4),
+    events: [
+      { type: 'k_vyzvednuti', at: at(0, 8, 2), summary: 'Zásilka čeká v Parcelboxu' },
+      { type: 'na_ceste', at: at(-2, 10, 0), summary: 'Převzali jsme zásilku' },
+    ],
+  }),
+  mk({
+    id: 'd4',
+    shop: 'Kavárna Delta',
+    items: [{ name: 'Zrnková káva Ukázka', qty: 2, price: 320 }],
+    total_price: 640,
+    carrier: 'DPD',
+    delivery_type: 'kuryr',
+    tracking_numbers: ['DPD0000001'],
+    status: 'dorucuje_kuryr',
+    expected_delivery: at(0),
+    courier_phone: '+420 700 000 000',
+    created_at: at(-3),
+    events: [
+      { type: 'dorucuje_kuryr', at: at(0, 7, 30), summary: 'Dnes přijede kurýr' },
+      { type: 'na_ceste', at: at(-1, 16, 0), summary: 'Zásilka na cestě' },
+    ],
+  }),
+  mk({
+    id: 'd5',
+    shop: 'Hudební obchod Epsilon',
+    items: [{ name: 'Struny 10–46', qty: 1, price: 280 }],
+    total_price: 280,
+    carrier: 'Zásilkovna',
+    delivery_type: 'vydejni_misto',
+    tracking_numbers: ['Z1000000005'],
+    status: 'na_ceste',
+    pickup_name: 'Výdejna Ukázková 42',
+    pickup_address: 'Ukázková 42, 500 00 Městečko',
+    expected_delivery: at(3),
+    created_at: at(-2),
+    events: [{ type: 'na_ceste', at: at(-1, 13, 0), summary: 'Předáno dopravci' }],
+  }),
+  mk({
+    id: 'd6',
+    shop: 'Lékárna Zéta',
+    items: [{ name: 'Vitamin D3', qty: 1, price: 189 }],
+    total_price: 189,
+    carrier: 'Balíkovna',
+    delivery_type: 'box',
+    status: 'objednano',
+    pickup_name: 'Box Polabiny',
+    pickup_address: 'Ukázková 7, 500 00 Městečko',
+    created_at: at(-1),
+    events: [{ type: 'objednano', at: at(-1, 20, 12), summary: 'Potvrzení objednávky z e-mailu' }],
+  }),
+  mk({
+    id: 'd7',
+    shop: 'Drogerie Eta',
+    items: [{ name: 'Krém na ruce', qty: 1, price: 129 }],
+    total_price: 129,
+    carrier: 'PPL',
+    delivery_type: 'vydejni_misto',
+    status: 'objednano',
+    needs_review: true,
+    pickup_name: 'Výdejna Dukelská',
+    pickup_address: 'Dukelská 1, 500 00 Městečko',
+    created_at: at(0, 6, 40),
+    events: [{ type: 'objednano', at: at(0, 6, 40), summary: 'Potvrzení objednávky, nízká jistota čtení' }],
+  }),
+  // archiv
+  ...[
+    ['Obchod Alfa', 'Baterie AA', 'Zásilkovna', 'Z-BOX Ukázková', -4],
+    ['Knihy Beta', 'Stopařův průvodce', 'Balíkovna', 'Pošta Městečko 2', -5],
+    ['Sport Gama', 'Filtr do konvice', 'PPL', 'Parcelbox Palackého', -6],
+    ['Obchod Alfa', 'Termotriko merino', 'DPD', 'Pickup Náměstí', -12],
+    ['Obchod Theta', 'Podložka pod myš', 'Zásilkovna', 'Z-BOX Ukázková', -20],
+    ['Obchod Iota', 'Mandle pražené 1 kg', 'Balíkovna', 'Box Polabiny', -27],
+    ['Lékárna Zéta', 'Vitamin C', 'PPL', 'Výdejna Dukelská', -33],
+    ['Obchod Alfa', 'Pneumatika', 'Zásilkovna', 'Z-BOX Ukázková', -41],
+  ].map(([shop, name, carrier, place, d], i) =>
+    mk({
+      id: `a${i}`,
+      shop: shop as string,
+      items: [{ name: name as string, qty: 1, price: null }],
+      carrier: carrier as string,
+      delivery_type: 'vydejni_misto',
+      status: 'vyzvednuto',
+      pickup_name: place as string,
+      picked_up_at: at(d as number, 17, 10),
+      created_at: at((d as number) - 3),
+      events: [],
+    }),
+  ),
+]
