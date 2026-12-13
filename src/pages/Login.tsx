@@ -7,10 +7,8 @@ export default function Login() {
   const denied = status === 'denied'
   return (
     <div className="login">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcSet={`${base}logo/logo-na-vysku-tmave.svg`} />
-        <img src={`${base}logo/logo-na-vysku-svetle.svg`} alt="Hoškurýr" width={180} />
-      </picture>
+      <img className="only-light" src={`${base}logo/logo-na-vysku-svetle.svg`} alt="Hoškurýr" width={180} />
+      <img className="only-dark" src={`${base}logo/logo-na-vysku-tmave.svg`} alt="" width={180} />
       {denied ? (
         <>
           <h1>Tento účet nemá přístup</h1>
