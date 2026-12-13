@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
+import { MailCheck } from './MailCheck'
 import { useStore } from '../data/store'
 import { useAuth } from '../data/auth'
 
@@ -9,6 +11,7 @@ export function Layout() {
   const { toast, hideToast, shipments } = useStore()
   const { offline } = useAuth()
   const nav = useNavigate()
+  const [mail, setMail] = useState(false)
   const { pathname } = useLocation()
   const review = shipments.filter((s) => s.needs_review).length
   const root = pathname === '/' || pathname === '/archiv'
@@ -19,21 +22,25 @@ export function Layout() {
         <header className="top">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcSet={`${base}logo/logo-vodorovne-tmave.svg`} />
-            <img className="top__logo" src={`${base}logo/logo-vodorovne-svetle.svg`} alt="Hoškurýr" height={28} />
+            <img className="top__logo" src={`${base}logo/logo-vodorovne-svetle.svg`} alt="Hoškurýr" height={36} />
           </picture>
           <div className="top__actions">
             {review > 0 && (
-              <button className="top__btn top__btn--review" onClick={() => nav('/kontrola')} aria-label={`Ke kontrole: ${review}`}>
-                <Icon name="alert" size={18} />
-                <span>Zkontrolovat {review}</span>
+              <button className="top__btn" onClick={() => nav('/kontrola')} aria-label={`Ke kontrole: ${review}`}>
+                <Icon name="alert" size={20} />
+                <span className="badge">{review}</span>
               </button>
             )}
+            <button className="top__btn" onClick={() => setMail(true)} aria-label="Kontrola pošty">
+              <Icon name="mail" size={20} />
+            </button>
             <button className="top__btn" onClick={() => nav('/nastaveni')} aria-label="Nastavení">
               <Icon name="gear" size={20} />
             </button>
           </div>
         </header>
       )}
+      {mail && <MailCheck onClose={() => setMail(false)} />}
       {offline && <div className="offline">Bez připojení: ukázána poslední uložená data, nejdou měnit.</div>}
       <main className="main" id="obsah">
         <Outlet />

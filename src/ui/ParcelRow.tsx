@@ -2,7 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
 import { DeadlineRing, placeIcon } from './Parts'
-import type { Shipment } from '../data/types'
+import { STATUS_LABEL, type Shipment } from '../data/types'
 import { canNavigate, fmtDate, isOverdue, isStale, isToday, itemsSummary, mapsLink, spaceCode } from '../data/format'
 
 interface Props {
@@ -125,11 +125,8 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
             <b>{s.shop}</b> · {itemsSummary(s.items)}
           </span>
           <span className="row__l2">
-            {today ? (
-              <span className="tag tag--transit">Dnes doručí kurýr</span>
-            ) : courier ? (
-              <span className="tag">Kurýr domů</span>
-            ) : null}
+            <span className="tag">{today ? 'Dnes doručí kurýr' : STATUS_LABEL[s.status]}</span>
+            {courier && !today && <span className="tag">Kurýr domů</span>}
             {overdue && <span className="tag tag--urgent">Po lhůtě</span>}
             {s.needs_review && <span className="tag tag--review">Zkontrolovat</span>}
             {stale && <span className="tag">Možná zastaralé</span>}
