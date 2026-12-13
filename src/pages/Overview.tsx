@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../ui/Icon'
+import { Stage, type StageKind } from '../ui/Stage'
 import { Loading } from '../ui/Splash'
 import { ParcelRow } from '../ui/ParcelRow'
 import { useStore } from '../data/store'
@@ -35,11 +36,11 @@ export default function Overview() {
     s.status === 'k_vyzvednuti' ? (isOverdue(s.pickup_deadline) ? 0 : 1) : s.status === 'dorucuje_kuryr' ? 2 : s.status === 'na_ceste' ? 3 : 4
   const sorted = useMemo(() => [...shown].sort((a, b) => rank(a) - rank(b) || byDeadline(a, b)), [shown])
 
-  const counters: { key: Group | 'vse'; label: string; n: number; icon?: 'box' | 'truck' | 'cart' }[] = [
+  const counters: { key: Group | 'vse'; label: string; n: number; icon?: StageKind }[] = [
     { key: 'vse', label: 'Vše', n: active.length },
-    { key: 'k_vyzvednuti', label: 'K vyzvednutí', n: count('k_vyzvednuti'), icon: 'box' },
-    { key: 'na_ceste', label: 'Na cestě', n: count('na_ceste'), icon: 'truck' },
-    { key: 'objednano', label: 'Objednáno', n: count('objednano'), icon: 'cart' },
+    { key: 'k_vyzvednuti', label: 'K vyzvednutí', n: count('k_vyzvednuti'), icon: 'k_vyzvednuti' },
+    { key: 'na_ceste', label: 'Na cestě', n: count('na_ceste'), icon: 'na_ceste' },
+    { key: 'objednano', label: 'Objednáno', n: count('objednano'), icon: 'objednano' },
   ]
 
   return (
@@ -48,7 +49,7 @@ export default function Overview() {
         {counters.map((c) => (
           <button key={c.key} className={`counter${filter === c.key ? ' is-on' : ''}`} aria-pressed={filter === c.key} onClick={() => setFilter(c.key)}>
             <span className="counter__n">
-              {c.icon && <Icon name={c.icon} size={15} />}
+              {c.icon && <Stage kind={c.icon} size={20} />}
               {c.n}
             </span>
             <span className="counter__l">{c.label}</span>

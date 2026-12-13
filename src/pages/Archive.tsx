@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '../ui/Icon'
-import { placeIcon } from '../ui/Parts'
+import { ShopMark, Stage } from '../ui/Stage'
 import { useStore } from '../data/store'
 import { STATUS_LABEL, isActive } from '../data/types'
 import { fmtDate, itemsSummary, monthLabel, pluralZasilky } from '../data/format'
@@ -94,14 +94,14 @@ export default function Archive() {
           </header>
           {items.map((s) => (
             <button className="arow" key={s.id} onClick={() => nav(`/zasilka/${s.id}`)}>
-              <Icon name={placeIcon(s.delivery_type)} size={20} className="row__ic" />
+              <Stage kind={s.status} size={30} />
               <span className="row__text">
-                <span className="row__l1"><b>{s.shop}</b> · {itemsSummary(s.items)}</span>
+                <span className="row__l1"><ShopMark shop={s.shop} /><b>{s.shop}</b> · {itemsSummary(s.items)}</span>
                 <span className="row__l2"><span className="row__place">{s.carrier}{s.pickup_name ? ` · ${s.pickup_name}` : ''}</span></span>
               </span>
               <span className="arow__side">
                 <span>{fmtDate(date(s))}</span>
-                <span className="arow__st"><Icon name="check" size={13} />{STATUS_LABEL[s.status]}</span>
+                <span className="arow__st">{STATUS_LABEL[s.status]}</span>
               </span>
             </button>
           ))}

@@ -29,3 +29,8 @@ Soubory v assets/ jsou hotové, nepřekresluj je. assets/web/ patří do public/
 - Tři volby v Nastavení → Vzhled: Podle zařízení (výchozí), Světlý, Tmavý. Volba se pamatuje jen v daném zařízení (`localStorage`, klíč `hk-vzhled`).
 - Atribut `data-theme` na `<html>` nastavuje skript v `index.html` před vykreslením (nic nebliká); stejný skript mění barvu horní lišty (`theme-color`). Barvy tmavého režimu jsou v `src/styles.css` pod `:root[data-theme='dark']`.
 - Pozadí je čistě černé `#000000`, plochy `#0C0C0E`, čáry `#232327`. Loga a úvodní animace mají světlou a tmavou variantu, přepíná je třída `only-light` / `only-dark`.
+
+## Ikony průběhu a štítky obchodů (fáze 8)
+- `src/ui/Stage.tsx`: dvoubarevné ikony stavů (objednáno, na cestě, kurýr, k vyzvednutí, vyzvednuto/doručeno, zrušeno, připomenutí) na skleněném štítku s odleskem. Dvojice barev: k vyzvednutí zelená + zlatá, na cestě modrá + tyrkysová, objednáno tyrkysová + zlatá, hotovo zelená + tyrkysová, zrušeno červená + šedá. Používají se v seznamu, Archivu, počítadlech, stavovém štítku a v časové ose Detailu.
+- `ShopMark`: malý štítek před názvem obchodu. Má-li složka `src/assets/obchody/` soubor s názvem obchodu (viz tamní README), ukáže se logo, jinak první písmeno názvu na barevném skle. Skutečná loga jsem do repozitáře nedával (nelze je stáhnout a repozitář je veřejný).
+
