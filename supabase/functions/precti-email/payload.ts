@@ -93,7 +93,7 @@ export function sestavPayload(z: Zprava, vystup: unknown): Record<string, unknow
 }
 
 // Schéma odpovědi modelu (strukturovaný výstup). Všechna pole jsou povinná, „nevím“ = null.
-const nul = (t: string) => ({ type: [t, 'null'] })
+const nul = (t: string) => ({ anyOf: [{ type: t }, { type: 'null' }] })
 export const SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -104,7 +104,7 @@ export const SCHEMA = {
     confidence: { type: 'number' },
     shop: nul('string'),
     carrier: nul('string'),
-    delivery_type: { type: ['string', 'null'], enum: [...DORUCENI, null] },
+    delivery_type: { anyOf: [{ type: 'string', enum: DORUCENI }, { type: 'null' }] },
     order_numbers: { type: 'array', items: { type: 'string' } },
     tracking_numbers: { type: 'array', items: { type: 'string' } },
     items: {
@@ -119,13 +119,18 @@ export const SCHEMA = {
     total_price: nul('number'),
     currency: nul('string'),
     pickup: {
-      type: ['object', 'null'],
-      additionalProperties: false,
-      required: ['name', 'address', 'lat', 'lng', 'opening_hours', 'code', 'deadline'],
-      properties: {
-        name: nul('string'), address: nul('string'), lat: nul('number'), lng: nul('number'),
-        opening_hours: nul('string'), code: nul('string'), deadline: nul('string'),
-      },
+      anyOf: [
+        {
+          type: 'object',
+          additionalProperties: false,
+          required: ['name', 'address', 'lat', 'lng', 'opening_hours', 'code', 'deadline'],
+          properties: {
+            name: nul('string'), address: nul('string'), lat: nul('number'), lng: nul('number'),
+            opening_hours: nul('string'), code: nul('string'), deadline: nul('string'),
+          },
+        },
+        { type: 'null' },
+      ],
     },
     expected_delivery: nul('string'),
     courier_phone: nul('string'),
