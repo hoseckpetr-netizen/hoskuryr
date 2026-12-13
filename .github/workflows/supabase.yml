@@ -25,6 +25,15 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
+      - name: Zkontrolovat nastavené proměnné
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          case "$URL" in https://*.supabase.co) ;; *) echo "VITE_SUPABASE_URL musí mít tvar https://KÓD.supabase.co (bez lomítka na konci), ne adresu dashboardu."; exit 1;; esac
+          case "$KEY" in sb_publishable_*|eyJ*) ;; *) echo "VITE_SUPABASE_ANON_KEY musí být Publishable key (začíná sb_publishable_)."; exit 1;; esac
+          case "$REF" in ''|*[./:]*) echo "SUPABASE_PROJECT_REF musí být jen kód projektu, bez https:// a .supabase.co."; exit 1;; esac
       - name: Propojit s projektem
         run: supabase link --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
       - name: Nasadit migrace
