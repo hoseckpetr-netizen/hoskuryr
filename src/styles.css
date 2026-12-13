@@ -325,3 +325,32 @@ a { color: var(--tiffany-text); }
 
 .card__head, .card--pickup .card__head, .card--transit .card__head, .card--ordered .card__head { background: rgba(10,186,181,.07); }
 [data-theme='dark'] .seg button.is-on { background: #1C1C20; box-shadow: inset 0 0 0 1px var(--edge); }
+
+/* Ikony průběhu: dvoubarevné sklo s odleskem */
+.stage { --a: var(--tiffany-text); --b: var(--ic-gold); position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--sz, 30px); height: var(--sz, 30px); border-radius: 30%; overflow: hidden; vertical-align: middle;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--a) 26%, transparent), color-mix(in srgb, var(--b) 16%, transparent)), var(--pane);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--hi), 0 2px 7px color-mix(in srgb, var(--a) 28%, transparent); }
+.stage::before { content: ''; position: absolute; left: 7%; right: 7%; top: 4%; height: 48%; border-radius: 45% 45% 70% 70% / 70% 70% 40% 40%; background: linear-gradient(to bottom, rgba(255,255,255,.6), rgba(255,255,255,0)); pointer-events: none; }
+.stage::after { content: ''; position: absolute; left: 12%; bottom: 8%; width: 30%; height: 10%; border-radius: 999px; background: rgba(255,255,255,.28); transform: rotate(-20deg); pointer-events: none; }
+[data-theme='dark'] .stage::before { background: linear-gradient(to bottom, rgba(255,255,255,.28), rgba(255,255,255,0)); }
+[data-theme='dark'] .stage::after { background: rgba(255,255,255,.16); }
+.stage svg { width: 64%; height: 64%; position: relative; }
+.stage--pickup { --a: var(--pickup); --b: var(--ic-gold); }
+.stage--transit { --a: var(--transit); --b: var(--tiffany); }
+.stage--ordered { --a: var(--tiffany-text); --b: var(--ic-gold); }
+.stage--done { --a: var(--pickup); --b: var(--tiffany); }
+.stage--cancel { --a: var(--urgent); --b: var(--ordered); }
+.stage--warn { --a: var(--ic-gold); --b: var(--urgent); }
+.shopmark { border-radius: 28%; margin-right: 5px; }
+.shopmark b { position: relative; font-size: calc(var(--sz) * .56); font-weight: 800; line-height: 1; color: var(--a); }
+.shopmark img { position: relative; width: 82%; height: 82%; object-fit: contain; }
+.row__l1 .shopmark { vertical-align: -4px; }
+.counter__n .stage { margin-right: 2px; }
+.chip-status .stage { box-shadow: none; background: transparent; }
+.chip-status .stage::before, .chip-status .stage::after { display: none; }
+.timeline li::before { left: 10px !important; top: 24px !important; }
+.timeline__dot { display: none; }
+.timeline .stage { margin-top: 0; z-index: 1; }
+.timeline li { gap: 8px; align-items: flex-start; }
+.timeline__body { align-self: center; }
+.timeline__t { align-self: center; }

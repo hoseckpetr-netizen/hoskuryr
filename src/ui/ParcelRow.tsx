@@ -1,7 +1,8 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
-import { DeadlineRing, placeIcon } from './Parts'
+import { DeadlineRing } from './Parts'
+import { ShopMark, Stage } from './Stage'
 import { STATUS_LABEL, type Shipment } from '../data/types'
 import { canNavigate, fmtDate, isOverdue, isStale, isToday, itemsSummary, mapsLink, spaceCode } from '../data/format'
 
@@ -119,10 +120,10 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
       onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); e.preventDefault(); moved.current = false } }}
     >
       <button className="row__main" onClick={() => nav(`/zasilka/${s.id}`)}>
-        <Icon name={placeIcon(s.delivery_type)} size={22} className="row__ic" />
+        <Stage kind={s.status} size={34} urgent={overdue} />
         <span className="row__text">
           <span className="row__l1">
-            <b>{s.shop}</b> · {itemsSummary(s.items)}
+            <ShopMark shop={s.shop} /><b>{s.shop}</b> · {itemsSummary(s.items)}
           </span>
           <span className="row__l2">
             <span className="tag">{today ? 'Dnes doručí kurýr' : STATUS_LABEL[s.status]}</span>

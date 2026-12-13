@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
+import { Stage } from './Stage'
 import { STATUS_LABEL, type DeliveryType, type Shipment, type Status } from '../data/types'
 import { daysUntil, fmtDate, isOverdue } from '../data/format'
 
@@ -16,7 +17,7 @@ export function StatusChip({ status, overdue }: { status: Status; overdue?: bool
   const tone = overdue ? 'urgent' : statusTone(status)
   return (
     <span className={`chip-status chip-status--${tone}`}>
-      <Icon name={overdue ? 'alert' : statusIcon(status)} size={14} />
+      {overdue ? <Icon name="alert" size={14} /> : <Stage kind={status} size={18} />}
       {overdue ? 'Po lhůtě' : STATUS_LABEL[status]}
     </span>
   )

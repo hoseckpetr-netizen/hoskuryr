@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../ui/Icon'
+import { ShopMark, Stage, isStage } from '../ui/Stage'
 import { Card, StatusChip } from '../ui/Parts'
 import { Bar } from '../ui/Bar'
 import { useStore } from '../data/store'
@@ -135,7 +136,7 @@ export default function Detail() {
 
       <Card title="Zásilka" icon="parcel">
         <dl className="kv">
-          <Row k="E-shop · dopravce" v={[s.shop, s.carrier].filter(Boolean).join(' · ')} />
+          <Row k="E-shop · dopravce" v={<><ShopMark shop={s.shop} size={20} />{[s.shop, s.carrier].filter(Boolean).join(' · ')}</>} />
           <Row
             k="Zboží"
             v={
@@ -174,7 +175,7 @@ export default function Detail() {
         <ol className="timeline">
           {s.events.map((e, n) => (
             <li key={n} className={n === 0 ? 'is-now' : ''}>
-              <span className="timeline__dot" />
+              <Stage kind={isStage(e.type) ? e.type : 'objednano'} size={22} />
               <span className="timeline__body">
                 <span className="timeline__sum">{e.summary}</span>
               </span>
