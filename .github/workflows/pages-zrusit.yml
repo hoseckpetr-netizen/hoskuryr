@@ -1,0 +1,30 @@
+name: Zrušit zaseknuté nasazení webu
+
+# Ručně: když nasazení webu selže hláškou „due to in progress deployment“, visí na GitHub Pages
+# stará nedokončená publikace. Tahle akce zruší poslední publikace a spustí nasazení znovu.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  actions: write
+
+jobs:
+  zrusit:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Zrušit rozběhnuté publikace
+        run: |
+          for sha in $(gh api "repos/$REPO/deployments?environment=github-pages&per_page=6" --jq '.[].sha' | sort -u); do
+            echo "Rušení publikace $sha"
+            gh api -X POST "repos/$REPO/pages/deployments/$sha/cancel" >/dev/null 2>&1 && echo "  zrušeno" || echo "  nebylo co rušit"
+          done
+      - name: Spustit nasazení znovu
+        run: |
+          sleep 10
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Nasazení spuštěno."
