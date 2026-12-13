@@ -186,6 +186,7 @@ export default function Settings() {
             Zálohu si stáhni aspoň jednou za měsíc. Bezplatná databáze se sama nezálohuje.
           </div>
         )}
+        <div className="srow"><span>Verze aplikace</span><span className="muted">{fmtDate(__BUILD__)} v {fmtTime(__BUILD__)}</span></div>
         <div className="srow"><span>Přihlášen jako<br /><span className="muted">{email}</span></span><button className="btn btn--ghost" onClick={() => void signOut()}>Odhlásit</button></div>
       </Card>
     </>
