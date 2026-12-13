@@ -1,0 +1,22 @@
+name: Zkouška čtení e-mailů
+
+# Ručně: pošle šest vzorových (vymyšlených) e-mailů modelu Claude Haiku a porovná výsledek s očekávaným.
+# Stojí haléře. Potřebuje GitHub Secret ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zkouska:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock @anthropic-ai/sdk
+      - run: node tests/precti-email/zivy-test.ts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

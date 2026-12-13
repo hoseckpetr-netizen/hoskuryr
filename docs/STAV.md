@@ -41,7 +41,11 @@ Přejíždění (doprava Vyzvednuto, doleva Navigovat), animace, prázdné stavy
 ## Fáze 6: úpravy vzhledu a ovládání (probíhá)
 Krok A (napsáno): jeden seznam v Přehledu seřazený podle naléhavosti (po lhůtě → k vyzvednutí → kurýr → na cestě → objednáno), bez rozdělení podle stavu a místa, bez barevného rozlišení druhů (červeně jen po lhůtě), bez tipu k přejíždění; kompaktnější horní lišta s větším logem, ikonou kontroly pošty a Nastavení; kompaktnější Nastavení; menší písmo u názvu zásilky.
 Krok B (čeká): skleněný vzhled s decentními odlesky, plovoucí průhledná tlačítka dole, průhledná navigační lišta Androidu, animace loga při přechodu mezi stránkami, kompaktnější Detail; úprava `docs/DESIGN.md`.
-Krok C (čeká na schválení): spuštění kontroly pošty z aplikace přes API rutiny Claude Code (viz chat). Ikona kontroly pošty zatím jen ukazuje čas posledního čtení.
+Krok A: sloučen a nasazen (PR 13).
+Krok C (čtení pošty v cloudu, probíhá): skript v Gmailu (Apps Script) každou minutu pošle nové e-maily funkci `precti-email` v Supabase, ta je přečte přes Claude Haiku 5.5 (bez nástrojů, jen text) a zapíše přes `ingest_event`. Nahradí naplánovanou úlohu na počítači. Provoz: asi 5 až 25 Kč měsíčně, v Console je limit 3 USD měsíčně a vypnuté auto-dobíjení.
+- C1 (napsáno): funkce `supabase/functions/precti-email` (ochrana heslem `INGEST_SECRET`, limity délky, už zpracované zprávy se přeskočí a neplatí se), migrace `20261217000000_cteni.sql` (práva role service_role, `ingest_heartbeat`), testy (`tests/ingest/cteni.sql`, `tests/precti-email/payload.test.ts`), workflow `Zkouška čtení e-mailů` (živý test na šesti vzorcích, stojí haléře).
+- C2 (čeká): skript pro Gmail v `docs/` a návod na vložení.
+- C3 (čeká): zapnout nový postup, ověřit, vypnout starou úlohu na počítači, přepsat `docs/UKOL-PRO-CLAUDE.md`.
 
 ## Zbývá
 - Projít neověřené body z fáze 2 a první ostrá upozornění.

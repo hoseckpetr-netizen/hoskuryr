@@ -29,6 +29,16 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
 
+  cteni:
+    name: Čtení e-mailů (logika bez sítě)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/precti-email/payload.test.ts
+
   aplikace:
     name: Aplikace (kontrola typů a sestavení)
     runs-on: ubuntu-latest

@@ -42,6 +42,21 @@ jobs:
         run: supabase db push --remote --yes
       - name: Nasadit funkci notify (odesílání upozornění)
         run: supabase functions deploy notify --yes --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+      - name: Nasadit funkci precti-email (čtení e-mailů)
+        run: supabase functions deploy precti-email --yes --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+      - name: Uložit tajné klíče čtení e-mailů do Supabase
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+          REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$INGEST_SECRET" ]; then
+            echo "Chybí GitHub Secret ANTHROPIC_API_KEY nebo INGEST_SECRET. Čtení e-mailů zatím nepoběží."
+            exit 0
+          fi
+          if [ "${#INGEST_SECRET}" -lt 24 ]; then echo "INGEST_SECRET musí mít aspoň 24 znaků."; exit 1; fi
+          supabase secrets set --yes --project-ref "$REF" ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" INGEST_SECRET="$INGEST_SECRET"
+          echo "Tajné klíče uloženy."
       - name: Nastavit plánovač (každých 15 minut volá notify)
         env:
           URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -67,6 +82,14 @@ jobs:
           echo "notify -> HTTP $code"; cat /tmp/odpoved.txt; echo
           # 200 = odesílá, 503 = ještě chybí VAPID klíče (to je v pořádku před jejich vytvořením)
           if [ "$code" != "200" ] && [ "$code" != "503" ]; then echo "CHYBA: funkce notify nefunguje"; exit 1; fi
+      - name: Kontrola – precti-email odmítne volání bez hesla
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+        run: |
+          code=$(curl -s -o /tmp/odpoved.txt -w '%{http_code}' -X POST "$URL/functions/v1/precti-email" -H "Content-Type: application/json" -H "x-ingest-secret: nespravne-heslo" --data '{"messages":[]}')
+          echo "precti-email (špatné heslo) -> HTTP $code"
+          # 401 = heslo se kontroluje, 503 = ještě chybí tajné klíče. Cokoli jiného je chyba.
+          if [ "$code" != "401" ] && [ "$code" != "503" ]; then echo "CHYBA: precti-email nehlídá heslo"; cat /tmp/odpoved.txt; exit 1; fi
       - name: Kontrola – bez přihlášení nejde nic přečíst
         env:
           URL: ${{ vars.VITE_SUPABASE_URL }}
