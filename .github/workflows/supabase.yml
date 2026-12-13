@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'supabase/migrations/**'
+      - 'supabase/functions/**'
+      - 'supabase/config.toml'
       - '.github/workflows/supabase.yml'
   workflow_dispatch:
 
@@ -38,6 +40,33 @@ jobs:
         run: supabase link --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
       - name: Nasadit migrace
         run: supabase db push --remote --yes
+      - name: Nasadit funkci notify (odesílání upozornění)
+        run: supabase functions deploy notify --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+      - name: Nastavit plánovač (každých 15 minut volá notify)
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          sql=$(cat <<SQL
+          create extension if not exists pg_net with schema extensions;
+          create extension if not exists pg_cron;
+          insert into public.notify_cfg (id, url) values (true, '$URL') on conflict (id) do update set url = excluded.url;
+          select cron.schedule('hoskuryr-notify', '*/15 * * * *', 'select public.zavolej_notify()');
+          SQL
+          )
+          code=$(curl -s -o /tmp/odpoved.txt -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            --data "$(jq -n --arg q "$sql" '{query: $q}')")
+          echo "Nastavení plánovače -> HTTP $code"
+          if [ "$code" != "201" ] && [ "$code" != "200" ]; then cat /tmp/odpoved.txt; exit 1; fi
+      - name: Kontrola – funkce notify je nasazená
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+        run: |
+          code=$(curl -s -o /tmp/odpoved.txt -w '%{http_code}' -X POST "$URL/functions/v1/notify" -H "Content-Type: application/json" --data '{}')
+          echo "notify -> HTTP $code"; cat /tmp/odpoved.txt; echo
+          # 200 = odesílá, 503 = ještě chybí VAPID klíče (to je v pořádku před jejich vytvořením)
+          if [ "$code" != "200" ] && [ "$code" != "503" ]; then echo "CHYBA: funkce notify nefunguje"; exit 1; fi
       - name: Kontrola – bez přihlášení nejde nic přečíst
         env:
           URL: ${{ vars.VITE_SUPABASE_URL }}

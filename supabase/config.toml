@@ -1,2 +1,7 @@
 # Minimální nastavení pro Supabase CLI (nasazení migrací přes GitHub Actions).
 project_id = "hoskuryr"
+
+# Funkce notify si přihlášení hlídá sama (zkušební upozornění jen pro majitele);
+# nové „publishable“ klíče Supabase nejsou JWT, kontrola brány by je odmítla.
+[functions.notify]
+verify_jwt = false
