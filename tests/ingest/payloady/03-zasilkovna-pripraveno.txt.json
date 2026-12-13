@@ -1,0 +1,8 @@
+{
+  "message_id": "03-zasilkovna-pripraveno.txt", "thread_id": "vlakno-03",
+  "occurred_at": "2026-12-04T11:13:20+01:00", "event_type": "k_vyzvednuti", "confidence": 0.95,
+  "shop": "Allegro", "carrier": "Zásilkovna", "delivery_type": "box",
+  "order_numbers": ["900000001"], "tracking_numbers": ["Z 100 0000 001"],
+  "pickup": {"name": "Z-BOX Pardubice, Vzorová 4", "address": "Vzorová 4, 530 03 Pardubice",
+             "opening_hours": "Po–Ne 00:00–23:59", "code": "1 2 3 4 5 6", "deadline": "2026-12-07T23:59:00+01:00"}
+}

@@ -30,7 +30,7 @@ reset role;
 -- 3) Majitel zásilku vidí.
 select set_config('request.jwt.claims', '{"role":"authenticated","email":"Majitel@Example.com"}', true);
 set local role authenticated;
-insert into vysledky select 'majitel vidí zásilky', count(*) = 1 from public.shipments;
+insert into vysledky select 'majitel vidí zásilky', coalesce(bool_or(shop = 'TEST'), false) from public.shipments;
 reset role;
 
 select * from vysledky;

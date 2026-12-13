@@ -24,9 +24,9 @@ const Ctx = createContext<Store | null>(null)
 // Pole, která se zamykají po ruční úpravě. Stav a needs_review se nezamykají.
 const LOCKABLE = ['shop', 'items', 'carrier', 'delivery_type', 'tracking_numbers', 'order_numbers', 'pickup_name', 'pickup_address', 'pickup_code', 'pickup_deadline', 'status', 'total_price', 'expected_delivery', 'courier_phone', 'opening_hours']
 
-const COLUMNS = '*, events(event_type, occurred_at, summary)'
+const COLUMNS = '*, events(event_type, occurred_at, summary, thread_id)'
 
-type Row = Omit<Shipment, 'events'> & { events: { event_type: string; occurred_at: string; summary: string }[] }
+type Row = Omit<Shipment, 'events'> & { events: { event_type: string; occurred_at: string; summary: string; thread_id: string | null }[] }
 
 const fromRow = (r: Row): Shipment => ({
   ...r,
@@ -35,7 +35,7 @@ const fromRow = (r: Row): Shipment => ({
   pickup_lng: r.pickup_lng == null ? null : Number(r.pickup_lng),
   events: [...(r.events ?? [])]
     .sort((a, b) => b.occurred_at.localeCompare(a.occurred_at))
-    .map<TimelineEvent>((e) => ({ type: e.event_type, at: e.occurred_at, summary: e.summary })),
+    .map<TimelineEvent>((e) => ({ type: e.event_type, at: e.occurred_at, summary: e.summary, thread_id: e.thread_id })),
 })
 
 const readCache = (): Shipment[] => {

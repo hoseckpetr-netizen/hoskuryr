@@ -1,0 +1,8 @@
+{
+  "message_id": "01-alza-objednavka.txt", "thread_id": "vlakno-01",
+  "occurred_at": "2026-11-20T20:38:24+01:00", "event_type": "objednano", "confidence": 0.95,
+  "shop": "Alza", "carrier": "Alza", "delivery_type": "box",
+  "order_numbers": ["1000000001"], "tracking_numbers": [],
+  "items": [{"name": "Protein vanilka 1000 g", "qty": 1, "price": 999}],
+  "total_price": 999, "currency": "CZK", "expected_delivery": "2026-11-22"
+}

@@ -1,0 +1,8 @@
+{
+  "message_id": "02-alza-pripraveno.txt", "thread_id": "vlakno-02",
+  "occurred_at": "2026-11-22T09:05:45+01:00", "event_type": "k_vyzvednuti", "confidence": 0.95,
+  "shop": "Alza", "carrier": "Alza", "delivery_type": "box",
+  "order_numbers": ["1000000001"], "tracking_numbers": [],
+  "pickup": {"name": "AlzaBox Pardubice - Ukázková", "address": "Ukázková 12, Pardubice", "lat": 50.0, "lng": 15.7,
+             "opening_hours": "", "code": "111 222", "deadline": "2026-11-23T23:59:00+01:00"}
+}

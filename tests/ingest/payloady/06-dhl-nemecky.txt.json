@@ -1,0 +1,6 @@
+{
+  "message_id": "06-dhl-nemecky.txt", "thread_id": "vlakno-06",
+  "occurred_at": "2026-09-15T18:13:17+02:00", "event_type": "na_ceste", "confidence": 0.9,
+  "shop": "Obchod", "carrier": "DHL", "delivery_type": "kuryr",
+  "tracking_numbers": ["CR000000000DE"]
+}

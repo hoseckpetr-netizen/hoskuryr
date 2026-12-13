@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Bar } from '../ui/Bar'
 import { Icon } from '../ui/Icon'
 import { Card } from '../ui/Parts'
 import { useStore } from '../data/store'
 import { useAuth } from '../data/auth'
+import { supabase } from '../lib/supabase'
+import { fmtDate, fmtTime } from '../data/format'
 
-// Fáze 1: jen vzhled. Hodnoty se zatím neukládají, Supabase a Web Push přijdou ve fázích 2 a 4.
-const DEMO_LAST_READ = Date.now() - 3 * 3_600_000
+// Oznámení a tichý čas se zatím jen zobrazují (ukládání přijde ve fázi 4).
+const DAY_MS = 24 * 3_600_000
 
 export default function Settings() {
   const { shipments, showToast } = useStore()
@@ -16,7 +18,18 @@ export default function Settings() {
   const [deadline, setDeadline] = useState(true)
   const [courier, setCourier] = useState(true)
   const [hours, setHours] = useState('24')
-  const stale = Date.now() - DEMO_LAST_READ > 24 * 3_600_000
+  // Poslední úspěšné čtení pošty zapisuje naplánovaná úloha do tabulky settings.
+  const [lastRead, setLastRead] = useState<string | null | undefined>(undefined)
+  useEffect(() => {
+    void supabase
+      .from('settings')
+      .select('last_mail_read_at')
+      .maybeSingle()
+      .then(({ data, error }) => setLastRead(error ? undefined : (data?.last_mail_read_at ?? null)))
+  }, [])
+  const stale = lastRead === null || (!!lastRead && Date.now() - new Date(lastRead).getTime() > DAY_MS)
+  const lastReadText =
+    lastRead === undefined ? 'nelze zjistit' : lastRead === null ? 'zatím neproběhlo' : `${fmtDate(lastRead)} v ${fmtTime(lastRead)}`
 
   const exportJson = () => {
     const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), shipments }, null, 2)], { type: 'application/json' })
@@ -55,9 +68,14 @@ export default function Settings() {
       <Card title="Čtení pošty" icon="mail">
         <div className="srow">
           <span>Poslední úspěšné čtení</span>
-          <b>dnes, 6:40 (ukázka)</b>
+          <b>{lastReadText}</b>
         </div>
-        {stale && <div className="warn"><Icon name="alert" size={16} /> Poslední čtení je starší než 24 hodin.</div>}
+        {stale && (
+          <div className="warn">
+            <Icon name="alert" size={16} />
+            {lastRead === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než 24 hodin.'}
+          </div>
+        )}
       </Card>
 
       <Card title="Data a účet" icon="gear">

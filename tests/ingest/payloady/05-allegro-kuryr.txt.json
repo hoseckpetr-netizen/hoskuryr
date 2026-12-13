@@ -1,0 +1,8 @@
+{
+  "message_id": "05-allegro-kuryr.txt", "thread_id": "vlakno-05",
+  "occurred_at": "2026-12-07T07:51:00+01:00", "event_type": "dorucuje_kuryr", "confidence": 0.95,
+  "shop": "Allegro", "carrier": "Allegro", "delivery_type": "kuryr",
+  "tracking_numbers": ["A000000001"],
+  "items": [{"name": "Stavebnice tunel", "qty": 1, "price": null}, {"name": "Podložka na stavění", "qty": 2, "price": null}],
+  "courier_phone": "+420 000 000 000", "expected_delivery": "2026-12-07"
+}
