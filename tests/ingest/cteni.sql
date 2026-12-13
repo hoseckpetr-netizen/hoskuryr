@@ -10,6 +10,10 @@ begin
   if r->>'result' <> 'created' then raise notice 'CHYBA service_role: ingest_event vrátil %', r; else raise notice 'ok   service_role zapíše zásilku přes ingest_event'; end if;
   r := public.ingest_event('{"message_id":"cteni-1","thread_id":"t","occurred_at":"2026-12-01T10:00:00+01:00","event_type":"objednano","confidence":0.9,"shop":"Test","order_numbers":["CT1"]}'::jsonb);
   if r->>'result' <> 'duplicate' then raise notice 'CHYBA duplicita: %', r; else raise notice 'ok   stejná zpráva podruhé = duplicate'; end if;
+  r := public.ingest_event('{"message_id":"cteni-2","thread_id":"t","occurred_at":"2026-12-02T10:00:00+01:00","event_type":"k_vyzvednuti","confidence":0.95,"shop":"Test","order_numbers":["CT1"],"pickup":{"name":"Výdejna","address":"Ulice 1","code":"1234"}}'::jsonb);
+  if r->>'result' <> 'updated' then raise notice 'CHYBA service_role: aktualizace zásilky vrátila %', r; else raise notice 'ok   service_role aktualizuje existující zásilku'; end if;
+  r := public.ingest_event('{"message_id":"cteni-3","thread_id":"t","occurred_at":"2026-12-02T11:00:00+01:00","event_type":"ignorovano","confidence":0.9}'::jsonb);
+  if r->>'result' <> 'ignored' then raise notice 'CHYBA service_role: ignorovaná zpráva vrátila %', r; else raise notice 'ok   service_role zapíše ignorovanou zprávu'; end if;
   perform public.ingest_finish(1, 0, 0, 'test');
   reset role;
   select last_mail_read_at into t0 from public.settings;
