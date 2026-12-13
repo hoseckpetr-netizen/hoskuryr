@@ -63,3 +63,16 @@ test('SCHEMA: všechna pole jsou povinná a bez dalších klíčů', () => {
   assert.equal(SCHEMA.additionalProperties, false)
   assert.deepEqual([...SCHEMA.required].sort(), Object.keys(SCHEMA.properties).sort())
 })
+
+test('SCHEMA: žádné pole nemá typ jako seznam (API takové schéma s výčtem odmítá)', () => {
+  const projdi = (v: unknown, cesta: string) => {
+    if (Array.isArray(v)) v.forEach((x, i) => projdi(x, `${cesta}[${i}]`))
+    else if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'type') assert.equal(typeof x, 'string', `${cesta}.type`)
+        else projdi(x, `${cesta}.${k}`)
+      }
+    }
+  }
+  projdi(SCHEMA, 'SCHEMA')
+})
