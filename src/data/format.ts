@@ -48,3 +48,15 @@ export const mapsLink = (s: { pickup_lat: number | null; pickup_lng: number | nu
   const dest = s.pickup_lat != null && s.pickup_lng != null ? `${s.pickup_lat},${s.pickup_lng}` : `${s.pickup_name} ${s.pickup_address}`
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`
 }
+
+/** Posledních 60 dní žádná zpráva o zásilce, která je pořád jen „Objednáno“. */
+export const STALE_DAYS = 60
+export const isStale = (s: { status: string; created_at: string; events: { at: string }[] }, now = new Date()) => {
+  if (s.status !== 'objednano') return false
+  const last = Math.max(new Date(s.created_at).getTime(), ...s.events.map((e) => new Date(e.at).getTime()))
+  return now.getTime() - last > STALE_DAYS * DAY
+}
+
+/** Zásilka má místo, kam jde navigovat. */
+export const canNavigate = (s: { delivery_type: string; pickup_lat: number | null; pickup_lng: number | null; pickup_address: string }) =>
+  s.delivery_type !== 'kuryr' && ((s.pickup_lat != null && s.pickup_lng != null) || !!s.pickup_address)

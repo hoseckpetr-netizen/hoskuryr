@@ -72,8 +72,17 @@ export default function Archive() {
       {months.length === 0 && (
         <div className="empty">
           <Icon name="archive" size={44} />
-          <h2>Nic nenalezeno</h2>
-          <p>Zkus změnit hledání nebo filtry.</p>
+          {all.length === 0 ? (
+            <>
+              <h2>Archiv je zatím prázdný</h2>
+              <p>Sem se dostanou vyzvednuté, doručené a zrušené zásilky.</p>
+            </>
+          ) : (
+            <>
+              <h2>Nic nenalezeno</h2>
+              <p>Zkus změnit hledání nebo filtry.</p>
+            </>
+          )}
         </div>
       )}
 

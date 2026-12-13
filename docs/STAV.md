@@ -35,5 +35,15 @@ Hotovo v kódu (po sloučení se nasadí přes Actions):
 Co musí udělat Petr: spustit akci „Vytvořit VAPID klíče", zkopírovat veřejný klíč do GitHub proměnné `VITE_VAPID_PUBLIC_KEY`, znovu spustit „Nasazení na GitHub Pages", na Androidu aplikaci nainstalovat, zapnout upozornění a kliknout na Zkušební upozornění.
 Poznámka k zabezpečení: funkce `notify` je volatelná bez přihlášení (nové klíče Supabase nejsou JWT). Cizí volající ale nemůže zadat žádný text ani příjemce, odešle se jen to, co je podle databáze na řadě, a log zaručí, že nic nepřijde dvakrát.
 
+## Fáze 5: doladění — napsáno, čeká na sloučení
+- Přejíždění v Přehledu: doprava = Vyzvednuto (se Zpět), doleva = Navigovat; fajfka a klepnutí zůstávají. Vlastní kód bez nové knihovny.
+- Animace: náběh karet, plynulé zmizení řádku, otevření okna Sloučit. Při „méně pohybu" se vypínají.
+- Prázdné stavy rozlišují důvod (nic nepřišlo / vše vyřízeno / prázdný filtr / prázdný archiv).
+- Chyba načtení se už nezahazuje: v Přehledu hláška a Zkusit znovu.
+- Zásilka „Objednáno" bez zprávy déle než 60 dní má štítek „Možná zastaralé" a tlačítko Archivovat (stav Doručeno, se Zpět).
+- Export obsahuje časovou osu a nastavení, název má datum; Nastavení ukazuje datum posledního exportu a po měsíci upozorní.
+- Nový návod `docs/OBNOVA.md`.
+Co zkusit na telefonu: přejet zásilku K vyzvednutí doprava a doleva, vyzkoušet Zpět, stáhnout export.
+
 ## Zbývá
-- Fáze 5: přejíždění, doladění, prázdné stavy, export.
+- Projít všechny neověřené body z fáze 2 a první ostrá upozornění.

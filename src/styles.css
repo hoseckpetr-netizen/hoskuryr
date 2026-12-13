@@ -71,8 +71,16 @@ a { color: var(--tiffany-text); }
 .card--pickup .card__count, .card--transit .card__count, .card--ordered .card__count { color: inherit; opacity: .85; }
 
 /* řádek zásilky */
-.row { display: flex; align-items: center; border-top: 1px solid var(--line); }
-.row:first-of-type { border-top: 0; }
+.swipe { display: grid; grid-template-rows: 1fr; border-top: 1px solid var(--line); transition: grid-template-rows .2s ease-out, opacity .2s ease-out; }
+.swipe:first-of-type { border-top: 0; }
+.swipe.is-leaving { grid-template-rows: 0fr; opacity: 0; border-top-color: transparent; }
+.swipe__in { position: relative; min-height: 0; overflow: hidden; }
+.swipe__bg { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 18px; font-weight: 700; }
+.swipe__bg--done { background: var(--pickup-bg); color: var(--pickup); justify-content: flex-start; }
+.swipe__bg--nav { background: var(--transit-bg); color: var(--transit); justify-content: flex-end; }
+.swipe__bg .ic { color: currentColor; }
+.row { position: relative; display: flex; align-items: center; background: var(--surface); touch-action: pan-y; }
+.row.is-settled { transition: transform .18s ease-out; }
 .card__head + .row { border-top: 0; }
 .row__main { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 4px 6px 12px; }
 .row__main:active { background: var(--tiffany-soft); }
@@ -85,6 +93,7 @@ a { color: var(--tiffany-text); }
 .code { font-size: 13px; color: var(--pickup); }
 .row__done, .row__call { flex: none; width: 48px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); border-radius: var(--r); }
 .row__done .ic { color: var(--pickup); }
+.row__arch .ic { color: var(--muted); }
 .row__done:active { background: var(--pickup-bg); }
 .row__call { background: var(--transit-bg); margin-right: 4px; }
 .tag { flex: none; padding: 0 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; line-height: 16px; background: var(--ordered-bg); color: var(--ordered); border: 1px solid var(--line); }
@@ -137,6 +146,12 @@ a { color: var(--tiffany-text); }
 @media (prefers-color-scheme: dark) { .toast .toast__ic { color: var(--gold); } }
 .toast button { min-height: 44px; padding: 0 12px; font-weight: 800; color: var(--tiffany-lt); }
 @media (prefers-color-scheme: dark) { .toast button { color: var(--tiffany-text); } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.card { animation: rise .2s ease-out both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide-up { from { transform: translateY(24px); } }
+.sheet { animation: fade .15s ease-out; }
+.sheet__box { animation: slide-up .2s cubic-bezier(.2,0,0,1); }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, 8px); } }
 
 /* detail */

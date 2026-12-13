@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Icon } from '../ui/Icon'
 import { Card } from '../ui/Parts'
 import { Loading } from '../ui/Splash'
@@ -17,7 +18,7 @@ const byDeadline = (a: Shipment, b: Shipment) =>
   (a.pickup_deadline ?? a.expected_delivery ?? '9999').localeCompare(b.pickup_deadline ?? b.expected_delivery ?? '9999')
 
 export default function Overview() {
-  const { shipments, loading, update, showToast } = useStore()
+  const { shipments, loading, loadError, reload, update, showToast } = useStore()
   const [filter, setFilter] = useState<Group | 'vse'>('vse')
   const [view, setView] = useState<'stav' | 'misto'>('stav')
 
@@ -30,6 +31,11 @@ export default function Overview() {
     if (await update(s.id, { status: 'vyzvednuto', picked_up_at: new Date().toISOString() })) {
       showToast('Vyzvednuto', () => void update(s.id, prev))
     }
+  }
+
+  const archive = async (s: Shipment) => {
+    const prev = { status: s.status, picked_up_at: s.picked_up_at }
+    if (await update(s.id, { status: 'doruceno' })) showToast('Přesunuto do archivu', () => void update(s.id, prev))
   }
 
   const byPlace = useMemo(() => {
@@ -71,13 +77,36 @@ export default function Overview() {
         </button>
       </div>
 
+      {loadError && navigator.onLine && (
+        <div className="warn">
+          <Icon name="alert" size={16} />
+          <span style={{ flex: 1 }}>Data se nepodařilo načíst. {shipments.length > 0 ? 'Zobrazuji naposledy uložená.' : ''}</span>
+          <button className="btn btn--ghost" onClick={() => void reload()}>Zkusit znovu</button>
+        </div>
+      )}
+
       {loading && shipments.length === 0 && <Loading />}
 
-      {!loading && shown.length === 0 && (
+      {!loading && shown.length === 0 && !(loadError && shipments.length === 0) && (
         <div className="empty">
           <Icon name="box" size={44} />
-          <h2>Nic na tebe nečeká</h2>
-          <p>{active.length === 0 ? 'Zatím tu nic není. Zásilku přidáš tlačítkem Přidat, nové z pošty přibudou po dalším čtení.' : 'V tomto filtru nic není.'}</p>
+          {shipments.length === 0 ? (
+            <>
+              <h2>Zatím tu nic není</h2>
+              <p>Nové zásilky přibudou po čtení pošty (třikrát denně). Zásilku můžeš přidat i ručně tlačítkem Přidat.</p>
+              <Link className="btn btn--ghost" to="/nastaveni">Kdy se pošta naposledy četla</Link>
+            </>
+          ) : active.length === 0 ? (
+            <>
+              <h2>Nic na tebe nečeká</h2>
+              <p>Všechno je vyřízené. Starší zásilky najdeš v Archivu.</p>
+            </>
+          ) : (
+            <>
+              <h2>V tomto filtru nic není</h2>
+              <button className="btn btn--ghost" onClick={() => setFilter('vse')}>Zobrazit vše</button>
+            </>
+          )}
         </div>
       )}
 
@@ -88,7 +117,7 @@ export default function Overview() {
           return (
             <Card key={g.key} title={g.title} icon={g.icon} tone={g.tone} count={`${list.length} ${pluralZasilky(list.length)}`}>
               {list.map((s) => (
-                <ParcelRow key={s.id} s={s} onDone={(x) => void done(x)} />
+                <ParcelRow key={s.id} s={s} onDone={done} onArchive={archive} />
               ))}
             </Card>
           )
@@ -98,7 +127,7 @@ export default function Overview() {
         byPlace.map(([place, list]) => (
           <Card key={place} title={place} icon="pin" count={`${list.length} ${pluralZasilky(list.length)}`}>
             {list.sort(byDeadline).map((s) => (
-              <ParcelRow key={s.id} s={s} onDone={(x) => void done(x)} />
+              <ParcelRow key={s.id} s={s} onDone={done} onArchive={archive} />
             ))}
           </Card>
         ))}
