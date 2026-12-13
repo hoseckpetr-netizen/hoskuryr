@@ -3,25 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F7FAFA" />
+    <meta name="theme-color" content="#F7FAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      /* Režim vzhledu (světlý / tmavý / podle zařízení) se nastaví před vykreslením, aby nic neblikalo. */
-      (function () {
-        var m = window.matchMedia('(prefers-color-scheme: dark)');
-        function apply() {
-          var v = null;
-          try { v = localStorage.getItem('hk-vzhled'); } catch (e) {}
-          var dark = v === 'tmavy' || (v !== 'svetly' && m.matches);
-          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-          var t = document.querySelector('meta[name=theme-color]');
-          if (t) t.setAttribute('content', dark ? '#000000' : '#F7FAFA');
-        }
-        apply();
-        if (m.addEventListener) m.addEventListener('change', apply);
-        window.addEventListener('hk-vzhled', apply);
-      })();
-    </script>
     <meta name="description" content="Hoškurýr – přehled zásilek" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="%BASE_URL%favicon-32.png" sizes="32x32" type="image/png" />
