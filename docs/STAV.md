@@ -15,6 +15,8 @@ Hotovo a nasazeno:
 - Text naplánované úlohy: `docs/UKOL-PRO-CLAUDE.md`.
 - Aplikace: odkaz na zdrojové e-maily v Gmailu v Detailu, čas posledního čtení pošty a varování po 24 hodinách v Nastavení.
 
+Oprava po prvním běhu úlohy: úloha zapsala 15 zásilek, ale aplikace je neukázala. Přihlášená role neměla v databázi žádná práva k tabulkám (RLS data povolovalo, ale chybělo `GRANT`), takže čtení končilo „permission denied". Opraveno migrací `20261215000000_prava.sql` (čtení/zápis zásilek, čtení a vkládání událostí, čtení nastavení; anon dál nic). Testovací databáze nyní nepřidává práva automaticky a `supabase/tests/rls.sql` kontroluje i zápis majitele a odmítnutí zápisu cizího účtu. Opravu je nutné sloučit (nasadí se přes Actions).
+
 Napojení úlohy na Supabase (vyřešeno): konektor Supabase v Claude je propojený s přihlášením, které je členem (Administrator) obou organizací. Při propojení se vybírá jedna organizace, proto je vybraná `hoseckpetr-seznam` a konektor vidí **jen projekt hoskuryr** (to je žádoucí: staré projekty jsou před úlohou chráněny). Staré projekty (`abeepipe`, `ELH Tipovačka`) přes konektor nejsou vidět; chceš-li na nich přes konektor pracovat, je nutné ho znovu propojit a vybrat organizaci `hoseckpetr`.
 Záložní plán (nepostaveno, není potřeba): Edge Function s vlastním klíčem a naplánovaná úloha v Claude Code na webu.
 

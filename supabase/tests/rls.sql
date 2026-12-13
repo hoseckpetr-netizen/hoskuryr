@@ -31,6 +31,23 @@ reset role;
 select set_config('request.jwt.claims', '{"role":"authenticated","email":"Majitel@Example.com"}', true);
 set local role authenticated;
 insert into vysledky select 'majitel vidí zásilky', coalesce(bool_or(shop = 'TEST'), false) from public.shipments;
+insert into public.shipments (shop, source) values ('TEST2', 'manual');
+update public.shipments set shop = 'TEST3' where shop = 'TEST2';
+insert into vysledky select 'majitel zapisuje a upravuje zásilky', exists (select 1 from public.shipments where shop = 'TEST3');
+delete from public.shipments where shop = 'TEST3';
+insert into vysledky select 'majitel maže zásilky', not exists (select 1 from public.shipments where shop = 'TEST3');
+reset role;
+
+-- 4) Cizí účet nesmí zapsat.
+select set_config('request.jwt.claims', '{"role":"authenticated","email":"cizi@example.com"}', true);
+set local role authenticated;
+do $$
+begin
+  insert into public.shipments (shop, source) values ('CIZI', 'manual');
+  insert into vysledky values ('cizí účet zapsal zásilku (má být zakázáno)', false);
+exception when insufficient_privilege or others then
+  insert into vysledky values ('cizí účet nesmí zapsat zásilku', true);
+end $$;
 reset role;
 
 select * from vysledky;
