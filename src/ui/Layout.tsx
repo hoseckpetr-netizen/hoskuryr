@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
 import { MailCheck } from './MailCheck'
@@ -13,6 +13,19 @@ export function Layout() {
   const nav = useNavigate()
   const [mail, setMail] = useState(false)
   const { pathname } = useLocation()
+  const first = useRef(true)
+  const [mark, setMark] = useState(0)
+  useEffect(() => {
+    // Přechod mezi stránkami: krátká animace loga (ne při prvním načtení a ne s omezeným pohybem).
+    if (first.current) {
+      first.current = false
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setMark((n) => n + 1)
+    const t = window.setTimeout(() => setMark(0), 540)
+    return () => window.clearTimeout(t)
+  }, [pathname])
   const review = shipments.filter((s) => s.needs_review).length
   const root = pathname === '/' || pathname === '/archiv'
 
@@ -42,7 +55,14 @@ export function Layout() {
       )}
       {mail && <MailCheck onClose={() => setMail(false)} />}
       {offline && <div className="offline">Bez připojení: ukázána poslední uložená data, nejdou měnit.</div>}
-      <main className="main" id="obsah">
+      {mark > 0 && (
+        <div className="routemark" key={mark} aria-hidden="true">
+          <div className="routemark__in">
+            <img src={`${base}logo/symbol.svg`} alt="" />
+          </div>
+        </div>
+      )}
+      <main className="main page" id="obsah" key={pathname}>
         <Outlet />
       </main>
       {toast && (

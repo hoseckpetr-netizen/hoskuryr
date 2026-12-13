@@ -11,6 +11,11 @@ Na tiffany tlačítku je černý text. Kontrast textu aspoň 4,5:1.
 ## Stavy (barva vždy spolu s ikonou nebo textem)
 K vyzvednutí #15803D / tmavý #4ADE80 · Na cestě #2563EB / #7CA8FF · Objednáno #64748B / #94A3B8 · Urgentní a po lhůtě #C62828 / #FF7A7A
 
+## Sklo a odlesk (krok B)
+Plochy (karty, počítadla, horní lišta, okna, spodní kapsle) jsou poloprůhledné matné sklo: `--pane` / `--pane-strong` + `backdrop-filter: blur(14–22px)`, světlý odlesk nahoře (`--sheen` jako přechod, `--hi` jako vnitřní horní linka), jemná hrana `--edge`. Pozadí aplikace má dvě velmi jemné záře (`--glow1` tiffany, `--glow2` zlatá), aby sklo mělo co lámat. Odlesky jsou decentní, text musí mít kontrast aspoň 4,5:1 i na skle.
+Spodní lišta: tři samostatné plovoucí kapsle (Přehled, Archiv, Přidat), mezi nimi je vidět obsah. Přechod mezi stránkami: krátký (asi 0,5 s) zásah symbolu loga, s omezeným pohybem se nezobrazí. Řádek zásilky při tahu (swipe) dostane po dobu tahu plné pozadí.
+Android: barva systémových lišt jde jen ovlivnit (`theme-color` podle režimu, okraje aplikace sledují safe area); zda ji systém použije, záleží na zařízení.
+
 ## Tvary a efekty
 Rádius tlačítek a polí 14 px, karty sekcí 18 px. Plovoucí spodní lišta s efektem matného skla.
 Primární tlačítko: přechod #3FD6D0→#0ABAB5, jemný stín; stisk scale 0.97; viditelný focus. Dotykové plochy min. 44 px.
