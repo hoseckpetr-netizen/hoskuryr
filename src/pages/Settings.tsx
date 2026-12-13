@@ -3,12 +3,14 @@ import { Bar } from '../ui/Bar'
 import { Icon } from '../ui/Icon'
 import { Card } from '../ui/Parts'
 import { useStore } from '../data/store'
+import { useAuth } from '../data/auth'
 
 // Fáze 1: jen vzhled. Hodnoty se zatím neukládají, Supabase a Web Push přijdou ve fázích 2 a 4.
 const DEMO_LAST_READ = Date.now() - 3 * 3_600_000
 
 export default function Settings() {
   const { shipments, showToast } = useStore()
+  const { signOut, email } = useAuth()
   const [all, setAll] = useState(true)
   const [pickup, setPickup] = useState(true)
   const [deadline, setDeadline] = useState(true)
@@ -28,7 +30,7 @@ export default function Settings() {
   return (
     <>
       <Bar title="Nastavení" />
-      <p className="hint">Ve fázi 1 je to jen náhled vzhledu. Nastavení se zatím neukládá.</p>
+      <p className="hint">Upozornění a tichý čas se zatím jen zobrazují a neukládají (fáze 4). Export a odhlášení fungují.</p>
 
       <Card title="Upozornění" icon="bell">
         <Toggle label="Upozornění zapnutá" v={all} set={setAll} />
@@ -61,7 +63,7 @@ export default function Settings() {
       <Card title="Data a účet" icon="gear">
         <div className="srow"><span>Zkušební upozornění</span><button className="btn btn--ghost" disabled>Odeslat</button></div>
         <div className="srow"><span>Export všech dat (JSON)</span><button className="btn btn--ghost" onClick={() => { exportJson(); showToast('Export stažen') }}><Icon name="download" size={18} />Exportovat</button></div>
-        <div className="srow"><span>Přihlášení</span><button className="btn btn--ghost" disabled>Odhlásit</button></div>
+        <div className="srow"><span>Přihlášen jako<br /><span className="muted">{email}</span></span><button className="btn btn--ghost" onClick={() => void signOut()}>Odhlásit</button></div>
       </Card>
     </>
   )

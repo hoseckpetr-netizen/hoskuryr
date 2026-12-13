@@ -24,7 +24,7 @@ export default function Review() {
             <div className="muted">{s.carrier}{s.pickup_name ? ` · ${s.pickup_name}` : ''}</div>
           </div>
           <div className="review__b">
-            <button className="btn btn--primary" onClick={() => { update(s.id, { needs_review: false }); showToast('Potvrzeno') }}>
+            <button className="btn btn--primary" onClick={async () => { if (await update(s.id, { needs_review: false })) showToast('Potvrzeno') }}>
               <Icon name="check" size={18} /> Potvrdit
             </button>
             <Link className="btn btn--ghost" to={`/pridat?uprava=${s.id}`}>

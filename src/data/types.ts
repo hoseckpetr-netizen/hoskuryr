@@ -42,6 +42,7 @@ export interface Shipment {
   expected_delivery: string | null // ISO datum
   courier_phone: string | null
   needs_review: boolean
+  locked_fields: string[]
   source: 'email' | 'manual'
   created_at: string
   picked_up_at: string | null

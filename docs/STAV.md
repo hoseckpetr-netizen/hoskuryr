@@ -1,23 +1,24 @@
 # Stav projektu
 
-## Fáze 1: vzhled (hotovo v kódu, čeká na sloučení a nasazení)
-- Kostra PWA: Vite + React + TypeScript, adresy s `#`, písmo Plus Jakarta Sans přibalené v aplikaci (funguje offline).
-- Obrazovky s ukázkovými (vymyšlenými) daty: Přehled (podle stavu / podle místa, počítadla jako filtr, odpočet, Vyzvednuto se Zpět), Detail (kód, Kopírovat, Ukázat kód, Navigovat, časová osa), Archiv (hledání, filtry, měsíce), Přidat/Upravit, Ke kontrole, Nastavení (jen náhled, export JSON funguje).
-- Ikony: vlastní duotónové SVG (`src/ui/Icon.tsx`). Loga a animace z `assets/` v `public/`.
-- Světlý/tmavý režim podle zařízení, `prefers-reduced-motion` respektován.
-- Service worker: aplikace se otevře i offline (ověřeno).
-- Nasazení: `.github/workflows/deploy.yml` (GitHub Pages při sloučení do `main`).
-- Změna oproti `assets/web/manifest.webmanifest`: `start_url` a `scope` jsou `./`, protože aplikace běží v podadrese `/hoskuryr/`.
+## Fáze 1: vzhled — hotovo, nasazeno na GitHub Pages
+https://hoseckpetr-netizen.github.io/hoskuryr/
 
-## Zbývá z fáze 1 / odloženo
-- Přejetí prstem (doprava = Vyzvednuto, doleva = Navigovat): ve fázi 5.
-- Sloučit zásilky, odhlášení, zkušební upozornění: zatím neaktivní (fáze 2 a 4).
+## Fáze 2: Supabase a přihlášení — kód hotov, čeká na nastavení a sloučení
+Hotovo v kódu:
+- Migrace `supabase/migrations/20261213000000_zaklad.sql`: tabulky, RLS jen pro majitele (`app_owner` + `is_owner()`), funkce `merge_shipments`. Odchylky od návrhu: docs/DATABAZE.md.
+- Nasazení migrací: `.github/workflows/supabase.yml` (po sloučení do `main`, zakončené kontrolou, že anon klíč nic nepřečte).
+- Přihlášení přes Google (PKCE), obrazovka „Tento účet nemá přístup“ pro cizí účty.
+- Přehled, Detail, Archiv, Přidat/Upravit, Ke kontrole a Nastavení pracují s databází. Sloučit, smazat a ruční úpravy (zamykají pole `locked_fields`) fungují.
+- Offline: poslední data se uloží do telefonu a jdou jen číst. Odhlášení smaže data i mezipaměť v telefonu.
+- Ověřeno proti simulovanému serveru: přihlašovací obrazovka, načtení, odmítnutí cizího účtu, výběr při sloučení, smazání dat po odhlášení. Se skutečným Supabase se ještě nezkoušelo.
+- Ruční test zabezpečení: `supabase/tests/rls.sql` (vložit do SQL Editoru).
 
-## Co mám udělat já (Petr)
-1. Na GitHubu: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Sloučit pull request do `main` (**Create pull request → Merge pull request**).
-3. V záložce **Actions** počkat na zelenou fajfku, pak otevřít https://hoseckpetr-netizen.github.io/hoskuryr/
-4. Na Androidu: Chrome → ⋮ → Instalovat aplikaci.
+Co musí udělat Petr (podrobně v chatu):
+1. GitHub: Secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`; Variables `SUPABASE_PROJECT_REF`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
+2. Google Cloud: OAuth klient, v Supabase zapnout poskytovatele Google a nastavit URL aplikace.
+3. V Supabase SQL Editoru vložit svůj e-mail do `app_owner`.
+4. Sloučit pull request, počkat na Actions, vyzkoušet přihlášení.
 
-## Další krok
-Fáze 2: Supabase (tabulky, RLS, přihlášení Googlem). Před startem ukážu plán.
+## Zbývá
+- Fáze 3: ingest_event, testy nad tests/vzorky, naplánovaná úloha (otevřená otázka: konektor Supabase je u jiného účtu, viz chat).
+- Fáze 4: notifikace a ukládání nastavení. Fáze 5: přejíždění, doladění.

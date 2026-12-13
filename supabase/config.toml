@@ -1,0 +1,2 @@
+# Minimální nastavení pro Supabase CLI (nasazení migrací přes GitHub Actions).
+project_id = "hoskuryr"

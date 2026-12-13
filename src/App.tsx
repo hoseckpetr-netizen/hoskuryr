@@ -1,9 +1,11 @@
 import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './ui/Layout'
-import { Loading } from './ui/Splash'
+import { Loading, Splash } from './ui/Splash'
+import { AuthProvider, useAuth } from './data/auth'
 import { StoreProvider } from './data/store'
 import Overview from './pages/Overview'
+import Login from './pages/Login'
 
 const Detail = lazy(() => import('./pages/Detail'))
 const Archive = lazy(() => import('./pages/Archive'))
@@ -11,7 +13,10 @@ const Add = lazy(() => import('./pages/Add'))
 const Review = lazy(() => import('./pages/Review'))
 const Settings = lazy(() => import('./pages/Settings'))
 
-export default function App() {
+function Gate() {
+  const { status } = useAuth()
+  if (status === 'loading') return <Loading />
+  if (status !== 'ready') return <Login />
   return (
     <StoreProvider>
       <HashRouter>
@@ -30,5 +35,14 @@ export default function App() {
         </Suspense>
       </HashRouter>
     </StoreProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <Splash />
+      <Gate />
+    </AuthProvider>
   )
 }

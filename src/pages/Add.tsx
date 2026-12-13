@@ -4,7 +4,7 @@ import { Bar } from '../ui/Bar'
 import { Icon } from '../ui/Icon'
 import { statusIcon } from '../ui/Parts'
 import { useStore } from '../data/store'
-import { DELIVERY_LABEL, STATUS_LABEL, type DeliveryType, type Shipment, type Status } from '../data/types'
+import { DELIVERY_LABEL, STATUS_LABEL, type DeliveryType, type Status } from '../data/types'
 
 const CARRIERS = ['Zásilkovna', 'Balíkovna', 'PPL', 'DPD']
 const STATUSES: Status[] = ['k_vyzvednuti', 'na_ceste', 'objednano']
@@ -14,6 +14,7 @@ const toDateInput = (iso: string | null) => (iso ? new Date(iso).toLocaleDateStr
 
 export default function Add() {
   const { get, add, update, showToast } = useStore()
+  const [saving, setSaving] = useState(false)
   const nav = useNavigate()
   const [params] = useSearchParams()
   const editing = params.get('uprava')
@@ -49,33 +50,36 @@ export default function Add() {
       pickup_deadline: until ? new Date(`${until}T23:59:00`).toISOString() : null,
       status: (type === 'kuryr' && status === 'k_vyzvednuti' ? 'na_ceste' : status) as Status,
     }
-    if (old) {
-      update(old.id, patch)
-      showToast('Zásilka uložena')
-      nav(-1)
-    } else {
-      const created: Shipment = {
-        id: `m${Date.now()}`,
-        currency: 'CZK',
-        total_price: null,
-        order_numbers: [],
-        pickup_address: '',
-        pickup_lat: null,
-        pickup_lng: null,
-        opening_hours: '',
-        expected_delivery: null,
-        courier_phone: null,
-        needs_review: false,
-        source: 'manual',
-        created_at: new Date().toISOString(),
-        picked_up_at: null,
-        events: [{ type: 'manual', at: new Date().toISOString(), summary: 'Přidáno ručně' }],
-        ...patch,
+    setSaving(true)
+    void (async () => {
+      if (old) {
+        if (await update(old.id, patch, { lock: true })) {
+          showToast('Zásilka uložena')
+          nav(-1)
+        }
+      } else {
+        const id = await add({
+          currency: 'CZK',
+          total_price: null,
+          order_numbers: [],
+          pickup_address: '',
+          pickup_lat: null,
+          pickup_lng: null,
+          opening_hours: '',
+          expected_delivery: null,
+          courier_phone: null,
+          needs_review: false,
+          source: 'manual',
+          picked_up_at: null,
+          ...patch,
+        })
+        if (id) {
+          showToast('Zásilka přidána')
+          nav('/')
+        }
       }
-      add(created)
-      showToast('Zásilka přidána')
-      nav('/')
-    }
+      setSaving(false)
+    })()
   }
 
   return (
@@ -149,7 +153,7 @@ export default function Add() {
           </div>
         </fieldset>
 
-        <button className="btn btn--primary btn--wide" type="submit">Uložit zásilku</button>
+        <button className="btn btn--primary btn--wide" type="submit" disabled={saving}>{saving ? 'Ukládám…' : 'Uložit zásilku'}</button>
       </form>
     </>
   )
