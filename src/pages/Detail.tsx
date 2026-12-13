@@ -4,8 +4,8 @@ import { Icon } from '../ui/Icon'
 import { Card, StatusChip } from '../ui/Parts'
 import { Bar } from '../ui/Bar'
 import { useStore } from '../data/store'
-import { DELIVERY_LABEL } from '../data/types'
-import { daysUntil, fmtDate, fmtDateTime, formatPrice, isOverdue, mapsLink, spaceCode } from '../data/format'
+import { DELIVERY_LABEL, STATUS_LABEL } from '../data/types'
+import { daysUntil, fmtDate, fmtDateTime, formatPrice, isOverdue, itemsSummary, mapsLink, spaceCode } from '../data/format'
 
 const trackingUrl = (carrier: string, n: string) => {
   const c = carrier.toLowerCase()
@@ -17,9 +17,10 @@ const trackingUrl = (carrier: string, n: string) => {
 
 export default function Detail() {
   const { id } = useParams()
-  const { get, remove, update, showToast } = useStore()
+  const { get, shipments, remove, update, merge, showToast } = useStore()
   const nav = useNavigate()
   const [full, setFull] = useState(false)
+  const [picking, setPicking] = useState(false)
   const s = id ? get(id) : undefined
 
   if (!s)
@@ -46,19 +47,25 @@ export default function Detail() {
     }
   }
 
-  const pickedUp = () => {
+  const pickedUp = async () => {
     const prev = { status: s.status, picked_up_at: s.picked_up_at }
-    update(s.id, { status: 'vyzvednuto', picked_up_at: new Date().toISOString() })
-    showToast('Vyzvednuto', () => update(s.id, prev))
-    nav('/')
-  }
-
-  const del = () => {
-    if (window.confirm('Opravdu smazat tuto zásilku?')) {
-      remove(s.id)
-      nav(-1)
+    if (await update(s.id, { status: 'vyzvednuto', picked_up_at: new Date().toISOString() })) {
+      showToast('Vyzvednuto', () => void update(s.id, prev))
+      nav('/')
     }
   }
+
+  const del = async () => {
+    if (window.confirm('Opravdu smazat tuto zásilku?') && (await remove(s.id))) nav(-1)
+  }
+
+  const doMerge = async (otherId: string, label: string) => {
+    if (!window.confirm(`Sloučit „${label}“ do této zásilky? Druhá zásilka zmizí, její události se přesunou sem.`)) return
+    setPicking(false)
+    if (await merge(s.id, otherId)) showToast('Zásilky sloučeny')
+  }
+
+  const others = shipments.filter((x) => x.id !== s.id)
 
   return (
     <>
@@ -166,14 +173,14 @@ export default function Detail() {
         </ol>
         {s.source === 'email' && (
           <p className="gmail">
-            <Icon name="mail" size={16} /> Odkaz na zdrojové e-maily v Gmailu bude u skutečných zásilek (od fáze 3).
+            <Icon name="mail" size={16} /> Odkaz na zdrojové e-maily v Gmailu přibude s čtením pošty (fáze 3).
           </p>
         )}
       </Card>
 
       <div className="actions">
         {s.status === 'k_vyzvednuti' && (
-          <button className="btn btn--primary btn--wide" onClick={pickedUp}>
+          <button className="btn btn--primary btn--wide" onClick={() => void pickedUp()}>
             <Icon name="check" size={18} />
             Vyzvednuto
           </button>
@@ -182,15 +189,40 @@ export default function Detail() {
           <Icon name="edit" size={18} />
           Upravit
         </Link>
-        <button className="btn btn--ghost" disabled title="Sloučení bude ve fázi 2">
+        <button className="btn btn--ghost" onClick={() => setPicking(true)} disabled={others.length === 0}>
           <Icon name="merge" size={18} />
           Sloučit
         </button>
-        <button className="btn btn--danger" onClick={del}>
+        <button className="btn btn--danger" onClick={() => void del()}>
           <Icon name="trash" size={18} />
           Smazat
         </button>
       </div>
+
+      {picking && (
+        <div className="sheet" role="dialog" aria-modal="true" aria-label="Sloučit s jinou zásilkou">
+          <div className="sheet__box">
+            <header className="sheet__head">
+              <h2>Sloučit s jinou zásilkou</h2>
+              <button className="top__btn" onClick={() => setPicking(false)} aria-label="Zavřít">
+                <Icon name="close" size={22} />
+              </button>
+            </header>
+            <p className="hint">Vyber zásilku, která se připojí k této. Prázdná pole se doplní, události se přesunou.</p>
+            {others.map((o) => {
+              const label = `${o.shop} · ${itemsSummary(o.items)}`
+              return (
+                <button key={o.id} className="arow" onClick={() => void doMerge(o.id, label)}>
+                  <span className="row__text">
+                    <span className="row__l1">{label}</span>
+                    <span className="row__l2">{o.carrier} · {STATUS_LABEL[o.status]}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {full && (
         <div className="fullcode" role="dialog" aria-modal="true" aria-label="Kód pro vyzvednutí">

@@ -34,3 +34,12 @@ Chování:
 - validovat typy a délky, neznámé klíče odmítnout
 - funkci nesmí jít volat s anon klíčem ani běžným přihlášeným uživatelem
 - event_type ignorovano jen zapíše message_id, ať se e-mail nečte znovu
+
+## Odchylky od návrhu (fáze 2) a proč
+- Přibyla tabulka `app_owner` (e-mail majitele, vyplňuje se ručně v Supabase): povolený e-mail nesmí být v repozitáři. Funkce `is_owner()` ji čte a všechny politiky RLS se na ni ptají.
+- `events.shipment_id` může být prázdné: e-maily s event_type `ignorovano` nepatří k žádné zásilce.
+- `notification_log` má sloupec `dedupe_key` s unikátností (zásilka, druh, klíč): zaručuje, že se upozornění neodešle dvakrát.
+- `settings` má konkrétní sloupce (zapnutí po druzích, předstih, tichý čas, `last_mail_read_at`) a smí mít jediný řádek.
+- Přibyla funkce `merge_shipments(keep, drop)` pro Sloučit: běží s právy přihlášeného uživatele.
+- `notification_log` a `ingest_runs` aplikace jen čte, zapisuje je automat (serverová role).
+- Ruční úprava pole zásilky z e-mailu přidá jeho název do `locked_fields` (dělá aplikace).

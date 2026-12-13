@@ -224,3 +224,13 @@ a { color: var(--tiffany-text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* přihlášení, offline, výběr při sloučení */
+.login { min-height: 100dvh; max-width: 360px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.login h1 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.offline { margin: 0 12px; padding: 6px 10px; border-radius: var(--r); background: var(--ordered-bg); color: var(--muted); font-size: 11.5px; }
+.sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(11,11,12,.55); }
+.sheet__box { width: 100%; max-width: 640px; max-height: 80dvh; overflow-y: auto; padding: 4px 0 calc(16px + env(safe-area-inset-bottom)); border-radius: var(--r-card) var(--r-card) 0 0; background: var(--surface); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 0 16px; }
+.sheet__head h2 { font-size: 15px; }
+.sheet .hint { margin: 4px 16px 8px; }

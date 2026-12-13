@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../ui/Icon'
 import { Card } from '../ui/Parts'
+import { Loading } from '../ui/Splash'
 import { ParcelRow } from '../ui/ParcelRow'
 import { useStore } from '../data/store'
 import { groupOf, isActive, type Group, type Shipment } from '../data/types'
@@ -16,7 +17,7 @@ const byDeadline = (a: Shipment, b: Shipment) =>
   (a.pickup_deadline ?? a.expected_delivery ?? '9999').localeCompare(b.pickup_deadline ?? b.expected_delivery ?? '9999')
 
 export default function Overview() {
-  const { shipments, update, showToast } = useStore()
+  const { shipments, loading, update, showToast } = useStore()
   const [filter, setFilter] = useState<Group | 'vse'>('vse')
   const [view, setView] = useState<'stav' | 'misto'>('stav')
 
@@ -24,10 +25,11 @@ export default function Overview() {
   const count = (g: Group) => active.filter((s) => groupOf(s) === g).length
   const shown = filter === 'vse' ? active : active.filter((s) => groupOf(s) === filter)
 
-  const done = (s: Shipment) => {
+  const done = async (s: Shipment) => {
     const prev = { status: s.status, picked_up_at: s.picked_up_at }
-    update(s.id, { status: 'vyzvednuto', picked_up_at: new Date().toISOString() })
-    showToast('Vyzvednuto', () => update(s.id, prev))
+    if (await update(s.id, { status: 'vyzvednuto', picked_up_at: new Date().toISOString() })) {
+      showToast('Vyzvednuto', () => void update(s.id, prev))
+    }
   }
 
   const byPlace = useMemo(() => {
@@ -69,11 +71,13 @@ export default function Overview() {
         </button>
       </div>
 
-      {shown.length === 0 && (
+      {loading && shipments.length === 0 && <Loading />}
+
+      {!loading && shown.length === 0 && (
         <div className="empty">
           <Icon name="box" size={44} />
           <h2>Nic na tebe nečeká</h2>
-          <p>Žádná aktivní zásilka. Nové se objeví po dalším čtení pošty.</p>
+          <p>{active.length === 0 ? 'Zatím tu nic není. Zásilku přidáš tlačítkem Přidat, nové z pošty přibudou po dalším čtení.' : 'V tomto filtru nic není.'}</p>
         </div>
       )}
 
@@ -84,7 +88,7 @@ export default function Overview() {
           return (
             <Card key={g.key} title={g.title} icon={g.icon} tone={g.tone} count={`${list.length} ${pluralZasilky(list.length)}`}>
               {list.map((s) => (
-                <ParcelRow key={s.id} s={s} onDone={done} />
+                <ParcelRow key={s.id} s={s} onDone={(x) => void done(x)} />
               ))}
             </Card>
           )
@@ -94,7 +98,7 @@ export default function Overview() {
         byPlace.map(([place, list]) => (
           <Card key={place} title={place} icon="pin" count={`${list.length} ${pluralZasilky(list.length)}`}>
             {list.sort(byDeadline).map((s) => (
-              <ParcelRow key={s.id} s={s} onDone={done} />
+              <ParcelRow key={s.id} s={s} onDone={(x) => void done(x)} />
             ))}
           </Card>
         ))}

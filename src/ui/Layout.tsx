@@ -1,12 +1,13 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
-import { Splash } from './Splash'
 import { useStore } from '../data/store'
+import { useAuth } from '../data/auth'
 
 const base = import.meta.env.BASE_URL
 
 export function Layout() {
   const { toast, hideToast, shipments } = useStore()
+  const { offline } = useAuth()
   const nav = useNavigate()
   const { pathname } = useLocation()
   const review = shipments.filter((s) => s.needs_review).length
@@ -14,7 +15,6 @@ export function Layout() {
 
   return (
     <div className="app">
-      <Splash />
       {root && (
         <header className="top">
           <picture>
@@ -34,6 +34,7 @@ export function Layout() {
           </div>
         </header>
       )}
+      {offline && <div className="offline">Bez připojení: ukázána poslední uložená data, nejdou měnit.</div>}
       <main className="main" id="obsah">
         <Outlet />
       </main>
