@@ -5,3 +5,4 @@ dist/
 !.env.example
 tests/skutecne/
 supabase/.temp/
+*.tsbuildinfo
