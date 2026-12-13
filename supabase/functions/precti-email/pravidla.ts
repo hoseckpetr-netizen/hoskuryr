@@ -32,6 +32,7 @@ export const SYSTEM = `Jsi čtečka e-mailů o zásilkách pro soukromou aplikac
 - order_numbers, tracking_numbers: čísla bez mezer (např. Z1000000001).
 - items: name, qty, price. price je cena za kus. total_price je součet zboží. Doprava, sleva na dopravu a doporučené zboží nejsou zboží.
 - pickup: name (název místa), address, lat a lng (GPS, jen když je přímo v e-mailu nebo v odkazu na mapu), opening_hours, code (jen číslice bez mezer), deadline (ISO 8601 s pásmem; „K vyzvednutí do“ bez hodiny = 23:59).
+- shop_domain: doména webu OBCHODU (např. alza.cz, allegro.cz), ze které si aplikace stáhne logo. Vezmi ji z adresy odesílatele nebo z odkazů na web obchodu v e-mailu. Není-li zřejmá, nebo je jen dopravce (Zásilkovna, PPL, DHL) či Seznam/Gmail, nech "". Nic nehádej.
 - expected_delivery: RRRR-MM-DD. courier_phone: telefon kurýra, jen když je v e-mailu.
 
 ## Odesílatelé

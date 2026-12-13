@@ -2,7 +2,7 @@
 // a sestavení JSON pro databázovou funkci ingest_event z odpovědi modelu.
 // Co model vrátí, se bere jako nedůvěryhodné: přenese se jen to, co je zde výslovně vyjmenováno.
 
-export type Zprava = { message_id: string; thread_id: string; date: string; subject: string; body: string }
+export type Zprava = { message_id: string; thread_id: string; date: string; subject: string; body: string; od: string }
 
 export const MAX_ZPRAV = 10
 const MAX_TELO = 24000
@@ -23,10 +23,32 @@ export function overZpravu(v: unknown): Zprava | null {
   return {
     message_id: o.message_id,
     thread_id: o.thread_id,
+    od: typeof o.od === 'string' ? (domenaObchodu(o.od) ?? '') : '',
     date: new Date(o.date).toISOString(),
     subject: o.subject.slice(0, 300),
     body: o.body.slice(0, MAX_TELO),
   }
+}
+
+// Doména webu obchodu pro logo. Přijme i celou adresu nebo e-mail, vrátí jen holou doménu malými písmeny.
+// Odmítne IP adresy, interní názvy, e-mailové služby a dopravce (jejich logo není logo obchodu).
+const DOMENA = /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/
+const NE_OBCHOD = new Set([
+  'seznam.cz', 'email.cz', 'post.cz', 'centrum.cz', 'volny.cz', 'atlas.cz', 'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com',
+  'live.com', 'icloud.com', 'yahoo.com', 'proton.me', 'protonmail.com', 'zasilkovna.cz', 'packeta.com', 'ppl.cz', 'dpd.cz', 'dpd.com',
+  'dhl.com', 'dhl.de', 'gls-czech.com', 'gls-group.eu', 'balikovna.cz', 'ceskaposta.cz', 'posta.cz', 'balikobot.cz', 'ups.com', 'fedex.com',
+])
+export function domenaObchodu(v: unknown): string | null {
+  if (typeof v !== 'string' || v.length > 300) return null
+  let t = v.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^.*@/, '').split(/[/?#:\s>]/)[0]
+  t = t.replace(/^www\./, '').replace(/\.$/, '')
+  if (!DOMENA.test(t) || t.length > 100) return null
+  // jen registrovatelná doména: mail.kavaprodej.cz -> kavaprodej.cz
+  const dily = t.split('.')
+  const dvouurovnove = ['co.uk', 'com.pl', 'com.tr']
+  const konec = dily.slice(-2).join('.')
+  const reg = dvouurovnove.includes(konec) ? dily.slice(-3).join('.') : konec
+  return NE_OBCHOD.has(reg) ? null : reg
 }
 
 // Platné datum a čas s časovým pásmem (Z nebo ±hh:mm), jak ho vyžaduje databáze.
@@ -89,6 +111,7 @@ export function sestavPayload(z: Zprava, vystup: unknown): Record<string, unknow
     pickup: Object.keys(pickup).length ? pickup : undefined,
     expected_delivery: ocekavane,
     courier_phone: text(m.courier_phone, 40),
+    shop_domain: domenaObchodu(m.shop_domain) ?? undefined,
   })
 }
 
@@ -99,7 +122,7 @@ const cis = { type: 'number' }
 export const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['occurred_at', 'event_type', 'confidence', 'shop', 'carrier', 'delivery_type', 'order_numbers', 'tracking_numbers', 'items', 'currency', 'pickup', 'expected_delivery', 'courier_phone'],
+  required: ['occurred_at', 'event_type', 'confidence', 'shop', 'carrier', 'delivery_type', 'order_numbers', 'tracking_numbers', 'items', 'currency', 'pickup', 'expected_delivery', 'courier_phone', 'shop_domain'],
   properties: {
     occurred_at: txt,
     event_type: { type: 'string', enum: TYPY },
@@ -128,5 +151,6 @@ export const SCHEMA = {
     },
     expected_delivery: txt,
     courier_phone: txt,
+    shop_domain: txt,
   },
 } as const

@@ -123,7 +123,7 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
         <Stage kind={s.status} size={34} urgent={overdue} />
         <span className="row__text">
           <span className="row__l1">
-            <ShopMark shop={s.shop} /><b>{s.shop}</b> · {itemsSummary(s.items)}
+            <ShopMark shop={s.shop} domain={s.shop_domain} /><b>{s.shop}</b> · {itemsSummary(s.items)}
           </span>
           <span className="row__l2">
             <span className="tag">{today ? 'Dnes doručí kurýr' : STATUS_LABEL[s.status]}</span>

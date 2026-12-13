@@ -136,7 +136,7 @@ export default function Detail() {
 
       <Card title="Zásilka" icon="parcel">
         <dl className="kv">
-          <Row k="E-shop · dopravce" v={<><ShopMark shop={s.shop} size={20} />{[s.shop, s.carrier].filter(Boolean).join(' · ')}</>} />
+          <Row k="E-shop · dopravce" v={<><ShopMark shop={s.shop} domain={s.shop_domain} size={20} />{[s.shop, s.carrier].filter(Boolean).join(' · ')}</>} />
           <Row
             k="Zboží"
             v={

@@ -1,7 +1,7 @@
 // Testy čisté logiky funkce precti-email (bez sítě a bez placení): node --test tests/precti-email/
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { overZpravu, sestavPayload, SCHEMA } from '../../supabase/functions/precti-email/payload.ts'
+import { domenaObchodu, overZpravu, sestavPayload, SCHEMA } from '../../supabase/functions/precti-email/payload.ts'
 
 const z = { message_id: 'm1', thread_id: 't1', date: '2026-12-07T12:05:00.000Z', subject: 'Fwd: x', body: 'text' }
 
@@ -77,4 +77,33 @@ test('SCHEMA: žádné unijní typy (API jich povoluje jen 16, jinak 400)', () =
     }
   }
   projdi(SCHEMA, 'SCHEMA')
+})
+
+test('domenaObchodu: z adresy, e-mailu i subdomény vyrobí holou doménu, jinak null', () => {
+  assert.equal(domenaObchodu('https://www.Alza.cz/produkt?x=1'), 'alza.cz')
+  assert.equal(domenaObchodu('Alza <info@mail.alza.cz>'), 'alza.cz')
+  assert.equal(domenaObchodu('objednavky@orders.temu.com'), 'temu.com')
+  assert.equal(domenaObchodu('shop.example.co.uk'), 'example.co.uk')
+  for (const x of ['', 'localhost', '127.0.0.1', 'http://10.0.0.5/', 'seznam.cz', 'jan@gmail.com', 'zasilkovna.cz', 'x'.repeat(400), 'bez tecky', 5, null]) {
+    assert.equal(domenaObchodu(x), null, String(x))
+  }
+})
+
+test('sestavPayload: shop_domain jen platná doména, nepovolené se zahodí', () => {
+  const ok = sestavPayload(z, { event_type: 'objednano', confidence: 0.9, shop_domain: 'https://www.alza.cz/x' })
+  assert.equal(ok.shop_domain, 'alza.cz')
+  const spatna = sestavPayload(z, { event_type: 'objednano', confidence: 0.9, shop_domain: 'zasilkovna.cz' })
+  assert.equal('shop_domain' in spatna, false)
+})
+
+test('overZpravu: doména odesílatele se vyčistí, nesmysl se zahodí', () => {
+  const m = { message_id: 'a', thread_id: 'b', date: '2026-12-07T10:00:00Z', subject: '', body: '' }
+  assert.equal(overZpravu({ ...m, od: 'Alza <info@alza.cz>' })?.od, 'alza.cz')
+  assert.equal(overZpravu({ ...m, od: 'jan@seznam.cz' })?.od, '')
+  assert.equal(overZpravu(m)?.od, '')
+})
+
+test('SCHEMA: shop_domain je povinné pole a schéma stále nemá žádné unie', () => {
+  assert.ok((SCHEMA.required as readonly string[]).includes('shop_domain'))
+  assert.equal(JSON.stringify(SCHEMA).includes('anyOf'), false)
 })

@@ -354,3 +354,6 @@ a { color: var(--tiffany-text); }
 .timeline li { gap: 8px; align-items: flex-start; }
 .timeline__body { align-self: center; }
 .timeline__t { align-self: center; }
+
+.shopmark--logo { background: var(--surface); }
+.shopmark img { border-radius: 18%; }

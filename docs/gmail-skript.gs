@@ -29,6 +29,12 @@ function odesli_(heslo, zpravy) {
   return JSON.parse(r.getContentText()).results
 }
 
+// Z odesílatele pošle jen doménu (např. „Alza <info@alza.cz>“ -> „alza.cz“), ne celou adresu.
+function domena_(od) {
+  const m = /@([A-Za-z0-9.-]+)/.exec(od || '')
+  return m ? m[1].toLowerCase() : ''
+}
+
 function text_(m) {
   const t = m.getPlainBody()
   if (t && t.trim()) return t
@@ -62,7 +68,7 @@ function zkontrolujPostu() {
 
   const zpravy = davka.map(({ m, vlakno }) => ({
     message_id: m.getId(), thread_id: vlakno, date: m.getDate().toISOString(),
-    subject: m.getSubject() || '', body: text_(m),
+    subject: m.getSubject() || '', body: text_(m), od: domena_(m.getFrom()),
   }))
   const vysledky = odesli_(heslo, zpravy)
   p.setProperty('TEP', String(Date.now()))
