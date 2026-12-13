@@ -135,8 +135,7 @@ export default function Detail() {
 
       <Card title="Zásilka" icon="parcel">
         <dl className="kv">
-          <Row k="E-shop" v={s.shop} />
-          <Row k="Dopravce" v={s.carrier} />
+          <Row k="E-shop · dopravce" v={[s.shop, s.carrier].filter(Boolean).join(' · ')} />
           <Row
             k="Zboží"
             v={
@@ -159,7 +158,19 @@ export default function Detail() {
         </dl>
       </Card>
 
-      <Card title="Průběh doručení" icon="clock">
+      <details className="card card--fold">
+        <summary>
+          <header className="card__head">
+            <h2>
+              <Icon name="clock" size={16} />
+              Průběh doručení
+            </h2>
+            <span className="card__count">
+              {s.events[0] ? `${s.events[0].summary} · ${fmtDateTime(s.events[0].at)}` : 'zatím nic'}
+              <Icon name="down" size={14} className="fold__chev" />
+            </span>
+          </header>
+        </summary>
         <ol className="timeline">
           {s.events.map((e, n) => (
             <li key={n} className={n === 0 ? 'is-now' : ''}>
@@ -182,7 +193,7 @@ export default function Detail() {
             ))}
           </p>
         )}
-      </Card>
+      </details>
 
       <div className="actions">
         {s.status === 'k_vyzvednuti' && (
