@@ -25,5 +25,15 @@ Co musí udělat Petr:
 2. V Claude vytvořit naplánovanou úlohu z `docs/UKOL-PRO-CLAUDE.md` (doplnit štítek a ID projektu), několikrát ji spustit ručně a zkontrolovat výsledek v aplikaci.
 3. Neověřené body z fáze 2 (viz výše).
 
+## Fáze 4: notifikace a nastavení — napsáno, čeká na sloučení a zprovoznění
+Hotovo v kódu (po sloučení se nasadí přes Actions):
+- Migrace `20261216000000_notifikace.sql`: práva pro ukládání nastavení a registraci telefonů, `notifikace_k_odeslani()` (všechna pravidla upozornění, tichý čas, log proti opakování), trigger „Doručuje kurýr", zamčená tabulka `notify_cfg` s adresou projektu.
+- Edge Function `supabase/functions/notify` (Web Push). Volá ji plánovač každých 15 minut a trigger při změně stavu na „Doručuje kurýr". Zkušební upozornění smí vyvolat jen přihlášený majitel.
+- Workflow `Databáze (Supabase)` nasadí funkci a nastaví plánovač (`pg_cron`). Workflow `Vytvořit VAPID klíče` jednorázově vytvoří klíče; soukromý uloží do Supabase, veřejný vypíše.
+- Aplikace: Nastavení se ukládá (vypínače, předstih 48/24/6 h, tichý čas), zapnutí upozornění v telefonu, tlačítko Zkušební upozornění, obsluha upozornění ve service workeru.
+- Testy: `tests/ingest/notifikace.sql` (pravidla a práva).
+Co musí udělat Petr: spustit akci „Vytvořit VAPID klíče", zkopírovat veřejný klíč do GitHub proměnné `VITE_VAPID_PUBLIC_KEY`, znovu spustit „Nasazení na GitHub Pages", na Androidu aplikaci nainstalovat, zapnout upozornění a kliknout na Zkušební upozornění.
+Poznámka k zabezpečení: funkce `notify` je volatelná bez přihlášení (nové klíče Supabase nejsou JWT). Cizí volající ale nemůže zadat žádný text ani příjemce, odešle se jen to, co je podle databáze na řadě, a log zaručí, že nic nepřijde dvakrát.
+
 ## Zbývá
-- Fáze 4: notifikace a ukládání nastavení. Fáze 5: přejíždění, doladění, prázdné stavy, export.
+- Fáze 5: přejíždění, doladění, prázdné stavy, export.

@@ -53,6 +53,11 @@ out=$("${PSQL[@]}" -v ON_ERROR_STOP=1 -f tests/ingest/pripady.sql 2>&1) || { ech
 echo "$out" | sed -E 's/^psql:[^ ]+ NOTICE:  //' | sed '/^[[:space:]]*$/d; s/^/  /'
 echo "$out" | grep -q 'CHYBA' && fail=1
 
+echo "== pravidla upozornění"
+out=$("${PSQL[@]}" -v ON_ERROR_STOP=1 -f tests/ingest/notifikace.sql 2>&1) || { echo "$out"; fail=1; }
+echo "$out" | sed -E 's/^psql:[^ ]+ NOTICE:  //' | grep -E '^(ok|CHYBA)' | sed 's/^/  /'
+echo "$out" | grep -q 'CHYBA' && fail=1
+
 echo "== zabezpečení (supabase/tests/rls.sql)"
 rls=$("${PSQL[@]}" -f supabase/tests/rls.sql 2>&1) || { echo "$rls"; fail=1; }
 echo "$rls" | grep -E '\|' | sed 's/^/  /'

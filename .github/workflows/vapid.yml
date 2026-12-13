@@ -1,0 +1,43 @@
+name: Vytvořit VAPID klíče
+
+# Jednorázově: vytvoří dvojici klíčů pro upozornění. Soukromý klíč se uloží rovnou do Supabase
+# (secrets) a nikde se nezobrazí. Veřejný klíč najdeš ve výpisu kroku „Veřejný klíč“.
+on:
+  workflow_dispatch:
+    inputs:
+      prepsat:
+        description: 'Přepsat existující klíče? Napiš ano jen když víš proč: telefony pak musí upozornění zapnout znovu.'
+        default: 'ne'
+
+permissions:
+  contents: read
+
+jobs:
+  klice:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Zkontrolovat, zda klíče už nejsou
+        run: |
+          if supabase secrets list --project-ref "$REF" | grep -q VAPID_PRIVATE_KEY && [ "${{ inputs.prepsat }}" != "ano" ]; then
+            echo "Klíče už existují. Nic jsem nezměnil. Chceš-li je opravdu přepsat, spusť akci znovu a do pole napiš ano."
+            exit 1
+          fi
+      - name: Vytvořit a uložit klíče
+        run: |
+          keys=$(npx --yes web-push@3.6.7 generate-vapid-keys --json)
+          pub=$(echo "$keys" | jq -r .publicKey)
+          priv=$(echo "$keys" | jq -r .privateKey)
+          echo "::add-mask::$priv"
+          supabase secrets set --project-ref "$REF" VAPID_PUBLIC_KEY="$pub" VAPID_PRIVATE_KEY="$priv"
+          echo "$pub" > /tmp/verejny.txt
+      - name: Veřejný klíč
+        run: |
+          echo "VEŘEJNÝ KLÍČ (zkopíruj do GitHub proměnné VITE_VAPID_PUBLIC_KEY):"
+          cat /tmp/verejny.txt
+          { echo "### Veřejný klíč"; echo; echo '`'"$(cat /tmp/verejny.txt)"'`'; } >> "$GITHUB_STEP_SUMMARY"
