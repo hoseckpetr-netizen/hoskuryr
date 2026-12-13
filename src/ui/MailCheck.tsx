@@ -3,9 +3,9 @@ import { Icon } from './Icon'
 import { supabase } from '../lib/supabase'
 import { fmtDate, fmtTime } from '../data/format'
 
-const DAY_MS = 24 * 3_600_000
+const STALE_MS = 3_600_000
 
-/** Okno s informací o čtení pošty. Ruční spuštění z aplikace přibude v dalším kroku. */
+/** Okno s informací o čtení pošty. Pošta se čte sama, ruční spuštění není potřeba. */
 export function MailCheck({ onClose }: { onClose: () => void }) {
   const [last, setLast] = useState<string | null | undefined>(undefined)
   useEffect(() => {
@@ -15,7 +15,7 @@ export function MailCheck({ onClose }: { onClose: () => void }) {
       .maybeSingle()
       .then(({ data, error }) => setLast(error ? undefined : (data?.last_mail_read_at ?? null)))
   }, [])
-  const stale = last === null || (!!last && Date.now() - new Date(last).getTime() > DAY_MS)
+  const stale = last === null || (!!last && Date.now() - new Date(last).getTime() > STALE_MS)
   return (
     <div className="sheet" role="dialog" aria-modal="true" aria-label="Kontrola pošty" onClick={onClose}>
       <div className="sheet__box" onClick={(e) => e.stopPropagation()}>
@@ -32,10 +32,10 @@ export function MailCheck({ onClose }: { onClose: () => void }) {
         {stale && (
           <div className="warn">
             <Icon name="alert" size={16} />
-            {last === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než 24 hodin.'}
+            {last === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než hodinu.'}
           </div>
         )}
-        <p className="hint">Pošta se čte automaticky třikrát denně. Spuštění kontroly přímo z aplikace připravujeme.</p>
+        <p className="hint">Pošta se čte automaticky každou minutu, nové e-maily se v aplikaci objeví zhruba do dvou minut.</p>
       </div>
     </div>
   )

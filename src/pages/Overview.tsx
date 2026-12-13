@@ -72,7 +72,7 @@ export default function Overview() {
           {shipments.length === 0 ? (
             <>
               <h2>Zatím tu nic není</h2>
-              <p>Nové zásilky přibudou po čtení pošty (třikrát denně). Zásilku můžeš přidat i ručně tlačítkem Přidat.</p>
+              <p>Nové zásilky přibudou po přečtení pošty (do pár minut). Zásilku můžeš přidat i ručně tlačítkem Přidat.</p>
               <Link className="btn btn--ghost" to="/nastaveni">Kdy se pošta naposledy četla</Link>
             </>
           ) : active.length === 0 ? (
