@@ -90,14 +90,26 @@ export default function Settings() {
   const lastReadText =
     lastRead === undefined ? 'nelze zjistit' : lastRead === null ? 'zatím neproběhlo' : `${fmtDate(lastRead)} v ${fmtTime(lastRead)}`
 
+  const EXPORT_KEY = 'hoskuryr-last-export'
+  const [lastExport, setLastExport] = useState<string | null>(() => localStorage.getItem(EXPORT_KEY))
   const exportJson = () => {
-    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), shipments }, null, 2)], { type: 'application/json' })
+    const now = new Date()
+    // Zásilky včetně časové osy a nastavení. Žádné klíče ani přihlašovací údaje.
+    const data = { exported_at: now.toISOString(), settings: prefs, shipments }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = 'hoskuryr-export.json'
+    a.download = `hoskuryr-${now.toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
+    try {
+      localStorage.setItem(EXPORT_KEY, now.toISOString())
+    } catch {
+      /* nevadí */
+    }
+    setLastExport(now.toISOString())
   }
+  const exportOld = !lastExport || Date.now() - new Date(lastExport).getTime() > 30 * DAY_MS
 
   return (
     <>
@@ -160,7 +172,20 @@ export default function Settings() {
 
       <Card title="Data a účet" icon="gear">
         <div className="srow"><span>Zkušební upozornění</span><button className="btn btn--ghost" disabled={busy || push !== 'on'} onClick={() => void test()}>Odeslat</button></div>
-        <div className="srow"><span>Export všech dat (JSON)</span><button className="btn btn--ghost" onClick={() => { exportJson(); showToast('Export stažen') }}><Icon name="download" size={18} />Exportovat</button></div>
+        <div className="srow">
+          <span>
+            Export všech dat (JSON)
+            <br />
+            <span className="muted">{lastExport ? `Naposledy ${fmtDate(lastExport)}` : 'Zatím nestaženo'}</span>
+          </span>
+          <button className="btn btn--ghost" onClick={() => { exportJson(); showToast('Export stažen') }}><Icon name="download" size={18} />Exportovat</button>
+        </div>
+        {exportOld && (
+          <div className="warn">
+            <Icon name="alert" size={16} />
+            Zálohu si stáhni aspoň jednou za měsíc. Bezplatná databáze se sama nezálohuje.
+          </div>
+        )}
         <div className="srow"><span>Přihlášen jako<br /><span className="muted">{email}</span></span><button className="btn btn--ghost" onClick={() => void signOut()}>Odhlásit</button></div>
       </Card>
     </>

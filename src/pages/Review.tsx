@@ -15,6 +15,7 @@ export default function Review() {
         <div className="empty">
           <Icon name="check" size={44} />
           <h2>Vše zkontrolováno</h2>
+          <p>Pokud automat něčemu při čtení pošty nebude jistý, objeví se to tady.</p>
         </div>
       )}
       {list.map((s) => (

@@ -6,6 +6,9 @@ import { useAuth } from './auth'
 interface Store {
   shipments: Shipment[]
   loading: boolean
+  /** Poslední načtení ze serveru se nepovedlo (zobrazují se případně uložená data). */
+  loadError: boolean
+  reload: () => Promise<void>
   get: (id: string) => Shipment | undefined
   /** Uloží změny. lock = pole, která se změnila ručně, automat je pak nepřepíše. */
   update: (id: string, patch: Partial<Shipment>, opts?: { lock?: boolean }) => Promise<boolean>
@@ -50,6 +53,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const { status } = useAuth()
   const [shipments, setShipments] = useState<Shipment[]>(readCache)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [toast, setToast] = useState<Store['toast']>(null)
   const timer = useRef<number | undefined>(undefined)
 
@@ -72,6 +76,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('shipments').select(COLUMNS).order('created_at', { ascending: false })
     if (!error && data) apply((data as unknown as Row[]).map(fromRow))
+    else if (error) console.error('Načtení zásilek', error.message)
+    setLoadError(!!error)
     setLoading(false)
   }, [apply])
 
@@ -109,6 +115,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       shipments,
       loading,
+      loadError,
+      reload: load,
       get: (id) => shipments.find((s) => s.id === id),
 
       update: async (id, patch, opts) => {
@@ -155,7 +163,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       showToast,
       hideToast,
     }),
-    [shipments, loading, toast, showToast, hideToast, apply, load, fail],
+    [shipments, loading, loadError, toast, showToast, hideToast, apply, load, fail],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
