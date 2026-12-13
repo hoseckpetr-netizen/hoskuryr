@@ -6,9 +6,10 @@ import { useStore } from '../data/store'
 import { useAuth } from '../data/auth'
 import { supabase } from '../lib/supabase'
 import { fmtDate, fmtTime } from '../data/format'
+import { getVzhled, setVzhled, type Vzhled } from '../lib/theme'
 import { disablePush, enablePush, pushState, sendTest, type PushState } from '../data/push'
 
-const DAY_MS = 24 * 3_600_000
+const STALE_MS = 3_600_000
 
 const PUSH_TEXT: Record<PushState, string> = {
   unsupported: 'Tady nejsou k dispozici. Otevři nainstalovanou aplikaci v telefonu.',
@@ -86,7 +87,7 @@ export default function Settings() {
     showToast(err ?? 'Zkušební upozornění odesláno')
   }
 
-  const stale = lastRead === null || (!!lastRead && Date.now() - new Date(lastRead).getTime() > DAY_MS)
+  const stale = lastRead === null || (!!lastRead && Date.now() - new Date(lastRead).getTime() > STALE_MS)
   const lastReadText =
     lastRead === undefined ? 'nelze zjistit' : lastRead === null ? 'zatím neproběhlo' : `${fmtDate(lastRead)} v ${fmtTime(lastRead)}`
 
@@ -109,7 +110,7 @@ export default function Settings() {
     }
     setLastExport(now.toISOString())
   }
-  const exportOld = !lastExport || Date.now() - new Date(lastExport).getTime() > 30 * DAY_MS
+  const exportOld = !lastExport || Date.now() - new Date(lastExport).getTime() > 30 * 24 * 3_600_000
 
   return (
     <>
@@ -157,6 +158,10 @@ export default function Settings() {
         </>
       )}
 
+      <Card title="Vzhled" icon="gear">
+        <Vzhledy />
+      </Card>
+
       <Card title="Pošta, data a účet" icon="gear">
         <div className="srow">
           <span>Poslední čtení pošty</span>
@@ -165,7 +170,7 @@ export default function Settings() {
         {stale && (
           <div className="warn">
             <Icon name="alert" size={16} />
-            {lastRead === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než 24 hodin.'}
+            {lastRead === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než hodinu.'}
           </div>
         )}
         <div className="srow"><span>Zkušební upozornění</span><button className="btn btn--ghost" disabled={busy || push !== 'on'} onClick={() => void test()}>Odeslat</button></div>
@@ -196,5 +201,24 @@ function Toggle({ label, v, set, off }: { label: string; v: boolean; set: (v: bo
       <span>{label}</span>
       <input type="checkbox" role="switch" className="switch" checked={v} disabled={off} onChange={(e) => set(e.target.checked)} />
     </label>
+  )
+}
+
+const VZHLEDY: { v: Vzhled; text: string }[] = [
+  { v: 'auto', text: 'Podle zařízení' },
+  { v: 'svetly', text: 'Světlý' },
+  { v: 'tmavy', text: 'Tmavý' },
+]
+
+function Vzhledy() {
+  const [cur, setCur] = useState<Vzhled>(getVzhled)
+  return (
+    <div className="seg seg--3" role="radiogroup" aria-label="Vzhled aplikace">
+      {VZHLEDY.map((x) => (
+        <button key={x.v} role="radio" aria-checked={cur === x.v} className={cur === x.v ? 'is-on' : ''} onClick={() => { setVzhled(x.v); setCur(x.v) }}>
+          {x.text}
+        </button>
+      ))}
+    </div>
   )
 }

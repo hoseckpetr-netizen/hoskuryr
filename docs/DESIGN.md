@@ -24,3 +24,8 @@ Respektuj prefers-reduced-motion.
 
 ## Logo
 Soubory v assets/ jsou hotové, nepřekresluj je. assets/web/ patří do public/. assets/animace/hoskuryr-uvod-*.svg při startu, hoskuryr-nacitani.svg při čekání. Písmo: Plus Jakarta Sans.
+
+## Tmavý režim „obsidián“ (fáze 7)
+- Tři volby v Nastavení → Vzhled: Podle zařízení (výchozí), Světlý, Tmavý. Volba se pamatuje jen v daném zařízení (`localStorage`, klíč `hk-vzhled`).
+- Atribut `data-theme` na `<html>` nastavuje skript v `index.html` před vykreslením (nic nebliká); stejný skript mění barvu horní lišty (`theme-color`). Barvy tmavého režimu jsou v `src/styles.css` pod `:root[data-theme='dark']`.
+- Pozadí je čistě černé `#000000`, plochy `#0C0C0E`, čáry `#232327`. Loga a úvodní animace mají světlou a tmavou variantu, přepíná je třída `only-light` / `only-dark`.
