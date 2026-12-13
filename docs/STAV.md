@@ -50,3 +50,4 @@ Krok C (čtení pošty v cloudu, probíhá): skript v Gmailu (Apps Script) každ
 
 ## Zbývá
 - Projít neověřené body z fáze 2 a první ostrá upozornění.
+- Fáze 7 (tmavý režim): hotovo v kódu. Přepínač v Nastavení → Vzhled (Podle zařízení / Světlý / Tmavý), černý obsidiánový vzhled. Ověřit na telefonu: po otevření aplikace přepnout všechny tři volby, zkontrolovat Přehled, Detail, Archiv a Nastavení.

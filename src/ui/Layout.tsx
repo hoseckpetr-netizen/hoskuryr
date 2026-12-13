@@ -33,10 +33,8 @@ export function Layout() {
     <div className="app">
       {root && (
         <header className="top">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcSet={`${base}logo/logo-vodorovne-tmave.svg`} />
-            <img className="top__logo" src={`${base}logo/logo-vodorovne-svetle.svg`} alt="Hoškurýr" height={36} />
-          </picture>
+          <img className="top__logo only-light" src={`${base}logo/logo-vodorovne-svetle.svg`} alt="Hoškurýr" height={36} />
+          <img className="top__logo only-dark" src={`${base}logo/logo-vodorovne-tmave.svg`} alt="Hoškurýr" height={36} />
           <div className="top__actions">
             {review > 0 && (
               <button className="top__btn" onClick={() => nav('/kontrola')} aria-label={`Ke kontrole: ${review}`}>
