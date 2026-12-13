@@ -60,7 +60,7 @@ jobs:
             echo "INGEST_SECRET obsahuje neviditelný znak, diakritiku nebo konec řádku. Použij jen písmena bez diakritiky, číslice a běžné znaky a vlož heslo znovu."; exit 1
           fi
           if [ "$INGEST_SECRET" != "$(printf '%s' "$INGEST_SECRET" | sed -e 's/^ *//' -e 's/ *$//')" ]; then
-            echo "INGEST_SECRET má mezeru na začátku nebo na konci. Vlož heslo znovu bez ní."; exit 1
+            echo "Upozornění: INGEST_SECRET má mezeru nebo konec řádku na kraji. Funkce to ignoruje, ale do skriptu vlož heslo bez nich."
           fi
           supabase secrets set --yes --project-ref "$REF" ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" INGEST_SECRET="$INGEST_SECRET"
           echo "Tajné klíče uloženy."
