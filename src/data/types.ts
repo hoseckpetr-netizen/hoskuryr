@@ -19,6 +19,7 @@ export interface TimelineEvent {
   type: string
   at: string // ISO
   summary: string
+  thread_id?: string | null
 }
 
 export interface Shipment {

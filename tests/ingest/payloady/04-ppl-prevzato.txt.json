@@ -1,0 +1,7 @@
+{
+  "message_id": "04-ppl-prevzato.txt", "thread_id": "vlakno-04",
+  "occurred_at": "2026-12-07T13:04:45+01:00", "event_type": "na_ceste", "confidence": 0.95,
+  "shop": "Ukázkový obchod s.r.o.", "carrier": "PPL", "delivery_type": "vydejni_misto",
+  "tracking_numbers": ["70000000001"],
+  "pickup": {"name": "ABOX Vzorov", "address": "Vzorov 57, 53002 Vzorov", "opening_hours": "00:00-23:59", "code": "333444"}
+}

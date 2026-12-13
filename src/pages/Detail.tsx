@@ -66,6 +66,7 @@ export default function Detail() {
   }
 
   const others = shipments.filter((x) => x.id !== s.id)
+  const threads = [...new Set(s.events.map((e) => e.thread_id).filter((t): t is string => !!t))]
 
   return (
     <>
@@ -171,9 +172,14 @@ export default function Detail() {
           ))}
           {s.events.length === 0 && <li><span className="timeline__dot" /><span className="timeline__body">Zatím žádné události</span></li>}
         </ol>
-        {s.source === 'email' && (
+        {threads.length > 0 && (
           <p className="gmail">
-            <Icon name="mail" size={16} /> Odkaz na zdrojové e-maily v Gmailu přibude s čtením pošty (fáze 3).
+            <Icon name="mail" size={16} />
+            {threads.map((t, n) => (
+              <a key={t} href={`https://mail.google.com/mail/u/0/#all/${encodeURIComponent(t)}`} target="_blank" rel="noreferrer">
+                {threads.length > 1 ? `Zdrojový e-mail ${n + 1} v Gmailu` : 'Zdrojový e-mail v Gmailu'}
+              </a>
+            ))}
           </p>
         )}
       </Card>
