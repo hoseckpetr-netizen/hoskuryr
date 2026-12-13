@@ -35,3 +35,15 @@ begin
       else raise notice 'ok   anon ani přihlášený nesmí volat %', f; end if;
   end loop;
 end $$;
+
+-- Supabase odmítá UPDATE bez WHERE (chyba 400 přes API). Žádná funkce, kterou volá precti-email, ho nesmí obsahovat.
+do $$
+declare f text; src text;
+begin
+  foreach f in array array['ingest_heartbeat','ingest_finish','ingest_event'] loop
+    select regexp_replace(prosrc, '\s+', ' ', 'g') into src from pg_proc where pronamespace = 'public'::regnamespace and proname = f;
+    if exists (select 1 from regexp_matches(src, 'update public\.[a-z_]+ set [^;]*', 'gi') as m where m[1] !~* ' where ')
+      then raise notice 'CHYBA % obsahuje UPDATE bez WHERE', f;
+      else raise notice 'ok   % nemá UPDATE bez WHERE', f; end if;
+  end loop;
+end $$;
