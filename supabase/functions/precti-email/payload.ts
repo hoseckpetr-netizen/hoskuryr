@@ -92,47 +92,41 @@ export function sestavPayload(z: Zprava, vystup: unknown): Record<string, unknow
   })
 }
 
-// Schéma odpovědi modelu (strukturovaný výstup). Všechna pole jsou povinná, „nevím“ = null.
-const nul = (t: string) => ({ anyOf: [{ type: t }, { type: 'null' }] })
+// Schéma odpovědi modelu (strukturovaný výstup). API povoluje nejvýš 16 polí s unijním typem (null),
+// proto se nic neřeší přes null: neznámý text je prázdný řetězec, neznámé číslo se vynechá.
+const txt = { type: 'string' }
+const cis = { type: 'number' }
 export const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['occurred_at', 'event_type', 'confidence', 'shop', 'carrier', 'delivery_type', 'order_numbers', 'tracking_numbers', 'items', 'total_price', 'currency', 'pickup', 'expected_delivery', 'courier_phone'],
+  required: ['occurred_at', 'event_type', 'confidence', 'shop', 'carrier', 'delivery_type', 'order_numbers', 'tracking_numbers', 'items', 'currency', 'pickup', 'expected_delivery', 'courier_phone'],
   properties: {
-    occurred_at: nul('string'),
+    occurred_at: txt,
     event_type: { type: 'string', enum: TYPY },
-    confidence: { type: 'number' },
-    shop: nul('string'),
-    carrier: nul('string'),
-    delivery_type: { anyOf: [{ type: 'string', enum: DORUCENI }, { type: 'null' }] },
-    order_numbers: { type: 'array', items: { type: 'string' } },
-    tracking_numbers: { type: 'array', items: { type: 'string' } },
+    confidence: cis,
+    shop: txt,
+    carrier: txt,
+    delivery_type: { type: 'string', enum: ['', ...DORUCENI] },
+    order_numbers: { type: 'array', items: txt },
+    tracking_numbers: { type: 'array', items: txt },
     items: {
       type: 'array',
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['name', 'qty', 'price'],
-        properties: { name: { type: 'string' }, qty: nul('number'), price: nul('number') },
+        required: ['name'],
+        properties: { name: txt, qty: cis, price: cis },
       },
     },
-    total_price: nul('number'),
-    currency: nul('string'),
+    total_price: cis,
+    currency: txt,
     pickup: {
-      anyOf: [
-        {
-          type: 'object',
-          additionalProperties: false,
-          required: ['name', 'address', 'lat', 'lng', 'opening_hours', 'code', 'deadline'],
-          properties: {
-            name: nul('string'), address: nul('string'), lat: nul('number'), lng: nul('number'),
-            opening_hours: nul('string'), code: nul('string'), deadline: nul('string'),
-          },
-        },
-        { type: 'null' },
-      ],
+      type: 'object',
+      additionalProperties: false,
+      required: ['name', 'address', 'opening_hours', 'code', 'deadline'],
+      properties: { name: txt, address: txt, lat: cis, lng: cis, opening_hours: txt, code: txt, deadline: txt },
     },
-    expected_delivery: nul('string'),
-    courier_phone: nul('string'),
+    expected_delivery: txt,
+    courier_phone: txt,
   },
 } as const

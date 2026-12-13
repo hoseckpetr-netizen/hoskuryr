@@ -59,16 +59,18 @@ test('sestavPayload: špatný typ, jistota a datum se opraví', () => {
   assert.equal(r.occurred_at, z.date)
 })
 
-test('SCHEMA: všechna pole jsou povinná a bez dalších klíčů', () => {
+test('SCHEMA: bez dalších klíčů, povinná pole jsou jen známá pole', () => {
   assert.equal(SCHEMA.additionalProperties, false)
-  assert.deepEqual([...SCHEMA.required].sort(), Object.keys(SCHEMA.properties).sort())
+  const znama = Object.keys(SCHEMA.properties)
+  for (const k of SCHEMA.required) assert.ok(znama.includes(k), k)
 })
 
-test('SCHEMA: žádné pole nemá typ jako seznam (API takové schéma s výčtem odmítá)', () => {
+test('SCHEMA: žádné unijní typy (API jich povoluje jen 16, jinak 400)', () => {
   const projdi = (v: unknown, cesta: string) => {
     if (Array.isArray(v)) v.forEach((x, i) => projdi(x, `${cesta}[${i}]`))
     else if (v && typeof v === 'object') {
       for (const [k, x] of Object.entries(v)) {
+        assert.notEqual(k, 'anyOf', cesta)
         if (k === 'type') assert.equal(typeof x, 'string', `${cesta}.type`)
         else projdi(x, `${cesta}.${k}`)
       }
