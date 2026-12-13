@@ -20,8 +20,10 @@ export function Splash() {
   if (gone) return null
   return (
     <div className={`splash${hide ? ' splash--hide' : ''}`} role="presentation">
-      <img className="only-light" src={`${base}animace/hoskuryr-uvod-svetly.svg`} alt="Hoškurýr" width={220} height={238} />
-      <img className="only-dark" src={`${base}animace/hoskuryr-uvod-tmavy.svg`} alt="" width={220} height={238} />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcSet={`${base}animace/hoskuryr-uvod-tmavy.svg`} />
+        <img src={`${base}animace/hoskuryr-uvod-svetly.svg`} alt="Hoškurýr" width={220} height={238} />
+      </picture>
     </div>
   )
 }
