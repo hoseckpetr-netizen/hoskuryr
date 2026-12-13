@@ -116,7 +116,7 @@ export default function Settings() {
       <Bar title="Nastavení" />
       {prefs && (
         <>
-          <Card title="Upozornění" icon="bell">
+          <Card title="Upozornění" icon="bell" count="Europe/Prague">
             <div className="srow">
               <span>
                 Upozornění v tomto telefonu
@@ -141,25 +141,25 @@ export default function Settings() {
               </select>
             </label>
             <Toggle label="Kurýr doručuje dnes" v={prefs.notify_courier && prefs.notify_enabled} set={(v) => void save({ notify_courier: v })} off={!prefs.notify_enabled} />
-          </Card>
-
-          <Card title="Tichý čas" icon="clock" count="Europe/Prague">
-            <label className="srow">
-              <span>Od</span>
-              <input type="time" value={prefs.quiet_start} onChange={(e) => e.target.value && void save({ quiet_start: e.target.value })} />
-            </label>
-            <label className="srow">
-              <span>Do</span>
-              <input type="time" value={prefs.quiet_end} onChange={(e) => e.target.value && void save({ quiet_end: e.target.value })} />
-            </label>
-            <p className="hint">V tichém čase se upozornění neodešle. Pošle se po jeho skončení.</p>
+            <div className="srow">
+              <span>
+                Tichý čas
+                <br />
+                <span className="muted">Pošle se po jeho skončení</span>
+              </span>
+              <span className="srow__pair">
+                <input type="time" aria-label="Tichý čas od" value={prefs.quiet_start} onChange={(e) => e.target.value && void save({ quiet_start: e.target.value })} />
+                –
+                <input type="time" aria-label="Tichý čas do" value={prefs.quiet_end} onChange={(e) => e.target.value && void save({ quiet_end: e.target.value })} />
+              </span>
+            </div>
           </Card>
         </>
       )}
 
-      <Card title="Čtení pošty" icon="mail">
+      <Card title="Pošta, data a účet" icon="gear">
         <div className="srow">
-          <span>Poslední úspěšné čtení</span>
+          <span>Poslední čtení pošty</span>
           <b>{lastReadText}</b>
         </div>
         {stale && (
@@ -168,9 +168,6 @@ export default function Settings() {
             {lastRead === null ? 'Pošta se zatím nečetla.' : 'Poslední čtení je starší než 24 hodin.'}
           </div>
         )}
-      </Card>
-
-      <Card title="Data a účet" icon="gear">
         <div className="srow"><span>Zkušební upozornění</span><button className="btn btn--ghost" disabled={busy || push !== 'on'} onClick={() => void test()}>Odeslat</button></div>
         <div className="srow">
           <span>

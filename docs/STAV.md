@@ -35,15 +35,13 @@ Hotovo v kódu (po sloučení se nasadí přes Actions):
 Co musí udělat Petr: spustit akci „Vytvořit VAPID klíče", zkopírovat veřejný klíč do GitHub proměnné `VITE_VAPID_PUBLIC_KEY`, znovu spustit „Nasazení na GitHub Pages", na Androidu aplikaci nainstalovat, zapnout upozornění a kliknout na Zkušební upozornění.
 Poznámka k zabezpečení: funkce `notify` je volatelná bez přihlášení (nové klíče Supabase nejsou JWT). Cizí volající ale nemůže zadat žádný text ani příjemce, odešle se jen to, co je podle databáze na řadě, a log zaručí, že nic nepřijde dvakrát.
 
-## Fáze 5: doladění — napsáno, čeká na sloučení
-- Přejíždění v Přehledu: doprava = Vyzvednuto (se Zpět), doleva = Navigovat; fajfka a klepnutí zůstávají. Vlastní kód bez nové knihovny.
-- Animace: náběh karet, plynulé zmizení řádku, otevření okna Sloučit. Při „méně pohybu" se vypínají.
-- Prázdné stavy rozlišují důvod (nic nepřišlo / vše vyřízeno / prázdný filtr / prázdný archiv).
-- Chyba načtení se už nezahazuje: v Přehledu hláška a Zkusit znovu.
-- Zásilka „Objednáno" bez zprávy déle než 60 dní má štítek „Možná zastaralé" a tlačítko Archivovat (stav Doručeno, se Zpět).
-- Export obsahuje časovou osu a nastavení, název má datum; Nastavení ukazuje datum posledního exportu a po měsíci upozorní.
-- Nový návod `docs/OBNOVA.md`.
-Co zkusit na telefonu: přejet zásilku K vyzvednutí doprava a doleva, vyzkoušet Zpět, stáhnout export.
+## Fáze 5: doladění — hotovo a ověřeno na telefonu
+Přejíždění (doprava Vyzvednuto, doleva Navigovat), animace, prázdné stavy, hláška při chybě načtení, štítek „Možná zastaralé" u objednávek starších 60 dní, export s časovou osou a datem, verze aplikace v Nastavení, návod `docs/OBNOVA.md`.
+
+## Fáze 6: úpravy vzhledu a ovládání (probíhá)
+Krok A (napsáno): jeden seznam v Přehledu seřazený podle naléhavosti (po lhůtě → k vyzvednutí → kurýr → na cestě → objednáno), bez rozdělení podle stavu a místa, bez barevného rozlišení druhů (červeně jen po lhůtě), bez tipu k přejíždění; kompaktnější horní lišta s větším logem, ikonou kontroly pošty a Nastavení; kompaktnější Nastavení; menší písmo u názvu zásilky.
+Krok B (čeká): skleněný vzhled s decentními odlesky, plovoucí průhledná tlačítka dole, průhledná navigační lišta Androidu, animace loga při přechodu mezi stránkami, kompaktnější Detail; úprava `docs/DESIGN.md`.
+Krok C (čeká na schválení): spuštění kontroly pošty z aplikace přes API rutiny Claude Code (viz chat). Ikona kontroly pošty zatím jen ukazuje čas posledního čtení.
 
 ## Zbývá
-- Projít všechny neověřené body z fáze 2 a první ostrá upozornění.
+- Projít neověřené body z fáze 2 a první ostrá upozornění.
