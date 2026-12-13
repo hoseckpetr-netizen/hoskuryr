@@ -10,7 +10,7 @@ import { SYSTEM } from './pravidla.ts'
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const API_KEY = Deno.env.get('ANTHROPIC_API_KEY')
-const SECRET = Deno.env.get('INGEST_SECRET')
+const SECRET = Deno.env.get('INGEST_SECRET')?.trim() // mezery a konce řádků kolem hesla se ignorují
 const MODEL = 'claude-haiku-5-5'
 
 const json = (body: unknown, status = 200) =>
@@ -44,7 +44,7 @@ async function precti(client: Anthropic, z: Zprava): Promise<unknown> {
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Povolena je jen metoda POST.' }, 405)
   if (!SECRET || !API_KEY) return json({ error: 'Chybí tajné klíče (ANTHROPIC_API_KEY, INGEST_SECRET).' }, 503)
-  if (!stejne(req.headers.get('x-ingest-secret') ?? '', SECRET)) return json({ error: 'Neplatné heslo.' }, 401)
+  if (!stejne((req.headers.get('x-ingest-secret') ?? '').trim(), SECRET)) return json({ error: 'Neplatné heslo.' }, 401)
 
   const telo = await req.json().catch(() => null)
   const vstup: unknown[] = Array.isArray(telo?.messages) ? telo.messages : []
