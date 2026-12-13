@@ -5,3 +5,7 @@ project_id = "hoskuryr"
 # nové „publishable“ klíče Supabase nejsou JWT, kontrola brány by je odmítla.
 [functions.notify]
 verify_jwt = false
+
+# precti-email si přihlášení hlídá sama (tajné heslo v hlavičce x-ingest-secret).
+[functions.precti-email]
+verify_jwt = false
