@@ -77,6 +77,10 @@ export default function Overview() {
         </button>
       </div>
 
+      {count('k_vyzvednuti') > 0 && filter !== 'objednano' && filter !== 'na_ceste' && (
+        <p className="hint">Tip: zásilku „K vyzvednutí“ přejeď prstem doprava = vyzvednuto, doleva = navigovat.</p>
+      )}
+
       {loadError && navigator.onLine && (
         <div className="warn">
           <Icon name="alert" size={16} />

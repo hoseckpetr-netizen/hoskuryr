@@ -17,6 +17,11 @@ const SWIPE_GO = 90 // kolik pixelů stačí k provedení akce
 export function ParcelRow({ s, onDone, onArchive }: Props) {
   const nav = useNavigate()
   const [dx, setDx] = useState(0)
+  const dxRef = useRef(0) // poslední hodnota tahu; stav se po puštění prstu nemusí stihnout překreslit
+  const shift = (v: number) => {
+    dxRef.current = v
+    setDx(v)
+  }
   const [leaving, setLeaving] = useState(false)
   const drag = useRef<{ x: number; y: number; on: boolean } | null>(null)
   const moved = useRef(false)
@@ -33,7 +38,7 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
       await fn(s)
     } finally {
       setLeaving(false)
-      setDx(0)
+      shift(0)
     }
   }
 
@@ -48,27 +53,29 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
     const ddx = e.clientX - d.x
     const ddy = e.clientY - d.y
     if (!d.on) {
-      if (Math.abs(ddy) > SWIPE_MIN && Math.abs(ddy) > Math.abs(ddx)) {
+      if (Math.abs(ddy) > 12 && Math.abs(ddy) > Math.abs(ddx) * 1.5) {
         drag.current = null // je to posouvání stránky
         return
       }
-      if (Math.abs(ddx) < SWIPE_MIN) return
+      // Palec jede po oblouku, proto stačí, když je tah převážně vodorovný.
+      if (Math.abs(ddx) < SWIPE_MIN || Math.abs(ddx) < Math.abs(ddy) / 1.5) return
       d.on = true
       moved.current = true
       e.currentTarget.setPointerCapture(e.pointerId)
     }
     const allowed = ddx > 0 ? canDone : canNav
-    setDx(allowed ? Math.max(-140, Math.min(140, ddx)) : 0)
+    shift(allowed ? Math.max(-140, Math.min(140, ddx)) : 0)
   }
   const up = () => {
     const d = drag.current
     drag.current = null
     if (!d?.on) return
-    if (dx >= SWIPE_GO && canDone) void finish(onDone)
-    else if (dx <= -SWIPE_GO && canNav) {
+    const v = dxRef.current
+    if (v >= SWIPE_GO && canDone) void finish(onDone)
+    else if (v <= -SWIPE_GO && canNav) {
       window.open(mapsLink(s), '_blank', 'noopener')
-      setDx(0)
-    } else setDx(0)
+      shift(0)
+    } else shift(0)
   }
   const overdue = s.status === 'k_vyzvednuti' && isOverdue(s.pickup_deadline)
   const courier = s.delivery_type === 'kuryr'
@@ -108,7 +115,7 @@ export function ParcelRow({ s, onDone, onArchive }: Props) {
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}
-      onPointerCancel={() => { drag.current = null; setDx(0) }}
+      onPointerCancel={() => { drag.current = null; shift(0) }}
       onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); e.preventDefault(); moved.current = false } }}
     >
       <button className="row__main" onClick={() => nav(`/zasilka/${s.id}`)}>

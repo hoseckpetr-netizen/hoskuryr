@@ -80,6 +80,7 @@ a { color: var(--tiffany-text); }
 .swipe__bg--nav { background: var(--transit-bg); color: var(--transit); justify-content: flex-end; }
 .swipe__bg .ic { color: currentColor; }
 .row { position: relative; display: flex; align-items: center; background: var(--surface); touch-action: pan-y; }
+.row button, .row a { touch-action: pan-y; }
 .row.is-settled { transition: transform .18s ease-out; }
 .card__head + .row { border-top: 0; }
 .row__main { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 4px 6px 12px; }
