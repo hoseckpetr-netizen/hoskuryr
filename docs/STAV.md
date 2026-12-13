@@ -7,21 +7,21 @@ https://hoseckpetr-netizen.github.io/hoskuryr/
 Ověřeno: migrace se nasadila, veřejný klíč bez přihlášení nic nepřečte (HTTP 401 u všech tabulek), přihlášení Googlem funguje.
 **Neověřeno (Petr přeskočil):** ruční práce se zásilkami na skutečné databázi (přidání, úprava, Sloučit, Vyzvednuto/Zpět), test `supabase/tests/rls.sql` v SQL Editoru, odmítnutí cizího Google účtu, offline a odhlášení na telefonu.
 
-## Fáze 3: čtení pošty — kód hotov, čeká na sloučení a nastavení
-Hotovo:
-- Migrace `20261214000000_ingest.sql`: `ingest_event(payload)`, `ingest_known(ids)`, `ingest_finish(...)`. Volat je smí jen serverová role (anon i přihlášený uživatel dostanou „permission denied“).
-- Pravidla funkce navíc oproti docs/DATABAZE.md: novější e-mail smí přepsat dosavadní hodnotu, starší jen doplnit prázdné (shop, zboží a cena se jen doplňují); sledovací čísla se normalizují (bez mezer, velká písmena); připomenutí bez známé zásilky založí záznam ke kontrole; shoda jen podle zboží u stejného obchodu zásilku nesloučí, jen označí novou ke kontrole; čísla objednávek se párují jen u stejného obchodu (chybí-li obchod, spáruje se a označí ke kontrole). Souhrn události (text v časové ose) generuje databáze, ne e-mail.
-- Testy: `tests/ingest/run.sh` (šest vzorků proti `tests/ocekavane.json` + 40 dalších kontrol včetně práv). Běží v GitHub Actions (`.github/workflows/testy.yml`) při každém pull requestu. JSON vstupy ve `tests/ingest/payloady/` jsou vzor toho, co má čtečka z vzorků vyrobit.
-- Text naplánované úlohy: `docs/UKOL-PRO-CLAUDE.md` (jeden celek k vložení).
-- Aplikace: Detail ukazuje odkaz na zdrojové e-maily v Gmailu, Nastavení ukazuje čas posledního čtení pošty a varuje po 24 hodinách.
+## Fáze 3: čtení pošty — databáze nasazena a ověřena, čeká na nastavení pošty a úlohy
+Hotovo a nasazeno:
+- Migrace `20261214000000_ingest.sql`: `ingest_event(payload)`, `ingest_known(ids)`, `ingest_finish(...)`. Ověřeno i na skutečné databázi: anon ani přihlášený uživatel je volat nemůže.
+- Pravidla funkce navíc oproti docs/DATABAZE.md: novější e-mail smí přepsat dosavadní hodnotu, starší jen doplnit prázdné (shop, zboží a cena se jen doplňují); sledovací čísla se normalizují (bez mezer, velká písmena); připomenutí bez známé zásilky založí záznam ke kontrole; shoda jen podle zboží u stejného obchodu zásilku nesloučí, jen označí novou ke kontrole; čísla objednávek se párují jen u stejného obchodu (chybí-li obchod, spáruje se a označí ke kontrole). Souhrn události generuje databáze, ne e-mail.
+- Testy: `tests/ingest/run.sh` (šest vzorků proti `tests/ocekavane.json` + další kontroly včetně práv), běží v GitHub Actions při každém pull requestu.
+- Text naplánované úlohy: `docs/UKOL-PRO-CLAUDE.md`.
+- Aplikace: odkaz na zdrojové e-maily v Gmailu v Detailu, čas posledního čtení pošty a varování po 24 hodinách v Nastavení.
+
+Napojení úlohy na Supabase (vyřešeno): konektor Supabase v Claude je propojený s přihlášením, které je členem (Administrator) obou organizací. Při propojení se vybírá jedna organizace, proto je vybraná `hoseckpetr-seznam` a konektor vidí **jen projekt hoskuryr** (to je žádoucí: staré projekty jsou před úlohou chráněny). Staré projekty (`abeepipe`, `ELH Tipovačka`) přes konektor nejsou vidět; chceš-li na nich přes konektor pracovat, je nutné ho znovu propojit a vybrat organizaci `hoseckpetr`.
+Záložní plán (nepostaveno, není potřeba): Edge Function s vlastním klíčem a naplánovaná úloha v Claude Code na webu.
 
 Co musí udělat Petr:
-1. Sloučit pull request, počkat na zelené Actions (Testy, Databáze, Nasazení).
-2. V Seznamu nastavit přeposílání do Gmailu, v Gmailu filtr se štítkem.
-3. Vyřešit napojení úlohy na Supabase (otevřené, viz níže).
-4. Vytvořit naplánovanou úlohu z `docs/UKOL-PRO-CLAUDE.md`, několikrát ji spustit ručně a zkontrolovat výsledek v aplikaci.
-
-Otevřená otázka: konektor Supabase v Claude je propojený se starým účtem (jiné projekty). Vlastní konektor se nepodařilo najít. Záložní plán: Edge Function s vlastním klíčem jako tenký obal kolem `ingest_event` (zatím nepostaveno, nutno ověřit, že naplánovaná úloha smí volat adresy supabase.co).
+1. Gmail: štítek + filtr, Seznam: přeposílání (viz chat).
+2. V Claude vytvořit naplánovanou úlohu z `docs/UKOL-PRO-CLAUDE.md` (doplnit štítek a ID projektu), několikrát ji spustit ručně a zkontrolovat výsledek v aplikaci.
+3. Neověřené body z fáze 2 (viz výše).
 
 ## Zbývá
 - Fáze 4: notifikace a ukládání nastavení. Fáze 5: přejíždění, doladění, prázdné stavy, export.
