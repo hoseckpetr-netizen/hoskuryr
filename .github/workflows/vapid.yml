@@ -34,7 +34,7 @@ jobs:
           pub=$(echo "$keys" | jq -r .publicKey)
           priv=$(echo "$keys" | jq -r .privateKey)
           echo "::add-mask::$priv"
-          supabase secrets set --project-ref "$REF" VAPID_PUBLIC_KEY="$pub" VAPID_PRIVATE_KEY="$priv"
+          supabase secrets set --yes --project-ref "$REF" VAPID_PUBLIC_KEY="$pub" VAPID_PRIVATE_KEY="$priv"
           echo "$pub" > /tmp/verejny.txt
       - name: Veřejný klíč
         run: |
