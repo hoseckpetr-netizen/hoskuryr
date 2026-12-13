@@ -6,6 +6,7 @@ import Anthropic from 'npm:@anthropic-ai/sdk'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { MAX_ZPRAV, SCHEMA, overZpravu, sestavPayload, type Zprava } from './payload.ts'
 import { SYSTEM } from './pravidla.ts'
+import { ziskejLogo } from './logo.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -32,13 +33,35 @@ async function precti(client: Anthropic, z: Zprava): Promise<unknown> {
     output_config: { format: { type: 'json_schema', schema: SCHEMA } },
     messages: [{
       role: 'user',
-      content: `Datum a čas doručení do schránky: ${z.date}\n<email>\nPředmět: ${z.subject}\n\n${z.body}\n</email>`,
+      content: `Datum a čas doručení do schránky: ${z.date}${z.od ? `\nDoména odesílatele: ${z.od}` : ''}\n<email>\nPředmět: ${z.subject}\n\n${z.body}\n</email>`,
     }],
   })
   if (odpoved.stop_reason !== 'end_turn') throw new Error(`model skončil: ${odpoved.stop_reason}`)
   const blok = odpoved.content.find((b) => b.type === 'text')
   if (!blok || blok.type !== 'text') throw new Error('model nevrátil text')
   return JSON.parse(blok.text)
+}
+
+// Doplní loga obchodů: stáhne ikonu webu u domén, které ji ještě nemají (nebo se před týdnem nepovedla).
+async function doplnLoga(db: ReturnType<typeof createClient>, max: number) {
+  try {
+    const { data: zasilky } = await db.from('shipments').select('shop_domain').neq('shop_domain', '')
+    const domeny = [...new Set((zasilky ?? []).map((r: { shop_domain: string }) => r.shop_domain))]
+    if (!domeny.length) return
+    const { data: mam } = await db.from('shop_logos').select('domain, ok, fetched_at').in('domain', domeny)
+    const tyden = Date.now() - 7 * 86400000
+    const hotove = new Map((mam ?? []).map((r: { domain: string; ok: boolean; fetched_at: string }) => [r.domain, r]))
+    const chybi = domeny.filter((d) => {
+      const r = hotove.get(d)
+      return !r || (!r.ok && Date.parse(r.fetched_at) < tyden)
+    }).slice(0, max)
+    for (const domain of chybi) {
+      const logo = await ziskejLogo(domain).catch(() => null)
+      await db.from('shop_logos').upsert({ domain, ok: !!logo, mime: logo?.mime ?? null, data: logo?.data ?? null, fetched_at: new Date().toISOString() })
+    }
+  } catch (e) {
+    console.error('loga:', String((e as Error).message).slice(0, 200))
+  }
 }
 
 Deno.serve(async (req) => {
@@ -85,5 +108,6 @@ Deno.serve(async (req) => {
   } else {
     await db.rpc('ingest_heartbeat')
   }
+  await doplnLoga(db, zpravy.length === 0 ? 6 : 3)
   return json({ results: vysledky })
 })

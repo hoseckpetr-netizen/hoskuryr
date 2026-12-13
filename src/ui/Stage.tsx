@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import type { Status } from '../data/types'
+import { useLogo } from '../data/logos'
 
 // Ikony průběhu zásilky: dvoubarevné (hlavní barva --a a akcent --b), na skleněném štítku
 // s odleskem. Barvy a sklo se řídí CSS (třída .stage), takže fungují ve světlém i tmavém režimu.
@@ -92,20 +93,21 @@ export function Stage({ kind, size = 30, urgent }: { kind: StageKind; size?: num
   )
 }
 
-// Štítek obchodu: logo ze složky src/assets/obchody (viz README tam), jinak první písmeno názvu.
+// Štítek obchodu: logo stažené serverem (podle domény), jinak soubor ze složky src/assets/obchody (viz README tam), jinak první písmeno názvu.
 const LOGA = import.meta.glob('../assets/obchody/*.{svg,png,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
 const LOGO_PODLE_NAZVU = Object.entries(LOGA).map(([cesta, url]) => [norm(cesta.split('/').pop()!.replace(/\.[a-z]+$/, '')), url] as const)
 
 const PALETY = ['ordered', 'transit', 'pickup', 'done', 'warn']
 
-export function ShopMark({ shop, size = 18 }: { shop: string; size?: number }) {
+export function ShopMark({ shop, domain, size = 18 }: { shop: string; domain?: string; size?: number }) {
+  const stazene = useLogo(domain)
   const n = norm(shop)
   if (!n) return null
-  const logo = LOGO_PODLE_NAZVU.find(([f]) => f && n.includes(f))?.[1]
+  const logo = stazene ?? LOGO_PODLE_NAZVU.find(([f]) => f && n.includes(f))?.[1]
   const tone = PALETY[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETY.length]
   return (
-    <span className={`stage shopmark stage--${tone}`} style={{ ['--sz' as string]: `${size}px` }} aria-hidden="true">
+    <span className={`stage shopmark${logo ? ' shopmark--logo' : ''} stage--${tone}`} style={{ ['--sz' as string]: `${size}px` }} aria-hidden="true">
       {logo ? <img src={logo} alt="" /> : <b>{shop.trim().charAt(0).toUpperCase()}</b>}
     </span>
   )

@@ -50,5 +50,32 @@ exception when insufficient_privilege or others then
 end $$;
 reset role;
 
+-- 5) Loga obchodů (tabulka shop_logos): anon nic, cizí nic, majitel jen čte.
+insert into public.shop_logos (domain, ok) values ('test.cz', false);
+set local role anon;
+do $$
+begin
+  perform 1 from public.shop_logos;
+  insert into vysledky values ('anon čte loga (má být zakázáno)', false);
+exception when insufficient_privilege then
+  insert into vysledky values ('anon nesmí číst loga', true);
+end $$;
+reset role;
+select set_config('request.jwt.claims', '{"role":"authenticated","email":"cizi@example.com"}', true);
+set local role authenticated;
+insert into vysledky select 'cizí účet nevidí loga', count(*) = 0 from public.shop_logos;
+reset role;
+select set_config('request.jwt.claims', '{"role":"authenticated","email":"Majitel@Example.com"}', true);
+set local role authenticated;
+insert into vysledky select 'majitel vidí loga', count(*) >= 1 from public.shop_logos;
+do $$
+begin
+  insert into public.shop_logos (domain, ok) values ('jiny.cz', false);
+  insert into vysledky values ('majitel zapsal logo z aplikace (má být zakázáno)', false);
+exception when insufficient_privilege then
+  insert into vysledky values ('majitel loga z aplikace jen čte', true);
+end $$;
+reset role;
+
 select * from vysledky;
 rollback;

@@ -96,7 +96,7 @@ export default function Archive() {
             <button className="arow" key={s.id} onClick={() => nav(`/zasilka/${s.id}`)}>
               <Stage kind={s.status} size={30} />
               <span className="row__text">
-                <span className="row__l1"><ShopMark shop={s.shop} /><b>{s.shop}</b> · {itemsSummary(s.items)}</span>
+                <span className="row__l1"><ShopMark shop={s.shop} domain={s.shop_domain} /><b>{s.shop}</b> · {itemsSummary(s.items)}</span>
                 <span className="row__l2"><span className="row__place">{s.carrier}{s.pickup_name ? ` · ${s.pickup_name}` : ''}</span></span>
               </span>
               <span className="arow__side">

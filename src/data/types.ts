@@ -47,6 +47,8 @@ export interface Shipment {
   source: 'email' | 'manual'
   created_at: string
   picked_up_at: string | null
+  /** Doména webu obchodu (kvůli logu); u starších záznamů chybí. */
+  shop_domain?: string
   events: TimelineEvent[]
 }
 

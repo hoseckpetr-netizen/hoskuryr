@@ -51,3 +51,25 @@ begin
       else raise notice 'ok   % nemá UPDATE bez WHERE', f; end if;
   end loop;
 end $$;
+
+-- Loga obchodů: doména se ukládá z e-mailu, neplatná se zahodí, existující se nepřepíše.
+do $$
+declare r jsonb; d text;
+begin
+  set local role service_role;
+  r := public.ingest_event('{"message_id":"logo-1","thread_id":"t","occurred_at":"2026-12-03T10:00:00+01:00","event_type":"objednano","confidence":0.9,"shop":"LogoShop","order_numbers":["LG1"],"shop_domain":"logoshop.cz"}'::jsonb);
+  select shop_domain into d from public.shipments where id = (r->>'shipment_id')::uuid;
+  if d = 'logoshop.cz' then raise notice 'ok   doména obchodu se uloží k nové zásilce'; else raise notice 'CHYBA doména obchodu: [%]', d; end if;
+  r := public.ingest_event('{"message_id":"logo-2","thread_id":"t","occurred_at":"2026-12-04T10:00:00+01:00","event_type":"na_ceste","confidence":0.9,"shop":"LogoShop","order_numbers":["LG1"],"shop_domain":"jina.cz"}'::jsonb);
+  select shop_domain into d from public.shipments where id = (r->>'shipment_id')::uuid;
+  if d = 'logoshop.cz' then raise notice 'ok   už uložená doména se nepřepíše'; else raise notice 'CHYBA doména se přepsala: [%]', d; end if;
+  r := public.ingest_event('{"message_id":"logo-3","thread_id":"t","occurred_at":"2026-12-03T10:00:00+01:00","event_type":"objednano","confidence":0.9,"shop":"BezDomeny","order_numbers":["LG2"],"shop_domain":"ne platné!;drop"}'::jsonb);
+  select shop_domain into d from public.shipments where id = (r->>'shipment_id')::uuid;
+  if d = '' then raise notice 'ok   neplatná doména se zahodí a e-mail se zapíše'; else raise notice 'CHYBA neplatná doména: [%]', d; end if;
+  insert into public.shop_logos (domain, ok, mime, data) values ('logoshop.cz', true, 'image/png', 'AAAA');
+  insert into public.shop_logos (domain, ok) values ('jina.cz', false)
+    on conflict (domain) do update set ok = excluded.ok, fetched_at = now();
+  if (select count(*) from public.shop_logos) = 2 and (select count(*) from public.shipments where shop_domain <> '') >= 1
+    then raise notice 'ok   service_role zapisuje a čte loga i zásilky s doménou'; else raise notice 'CHYBA service_role a loga'; end if;
+  reset role;
+end $$;

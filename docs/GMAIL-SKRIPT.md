@@ -44,3 +44,10 @@ Skript je malý „kurýr“ v tvém Gmailu. Každou minutu najde nové zprávy 
 - `Funkce odpověděla 503` → v Supabase ještě nejsou uložené klíče (spusť v GitHubu znovu akci `Databáze (Supabase)`).
 - Skript zprávu po třech neúspěších vzdá (aby se za ni neplatilo pořád dokola). Takový případ je vidět v protokolu a v počtu chyb běhu.
 - Vypnutí: spusť funkci `vypniSpousteni`.
+
+## Aktualizace skriptu pro loga obchodů (fáze 9)
+Skript nově posílá i doménu odesílatele (např. `alza.cz`, ne celou adresu), aby se k zásilce dalo najít logo obchodu. Je to nepovinné, loga se najdou i bez toho podle textu e-mailu, ale takto je to spolehlivější.
+1. Otevři projekt na script.google.com a otevři soubor `Kód.gs` (levý sloupec, **Soubory**).
+2. Smaž celý jeho obsah (klikni do kódu, **Ctrl+A**, **Delete**) a vlož nový obsah ze souboru `docs/gmail-skript.gs` z repozitáře (na GitHubu otevři soubor, klikni na ikonu **Copy raw file**).
+3. Nahoře klikni na ikonu diskety **Uložit projekt**. Vlastnosti skriptu (HESLO, STITEK) zůstávají, nic dalšího nastavovat nemusíš.
+
