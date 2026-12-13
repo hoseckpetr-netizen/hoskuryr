@@ -41,7 +41,7 @@ jobs:
       - name: Nasadit migrace
         run: supabase db push --remote --yes
       - name: Nasadit funkci notify (odesílání upozornění)
-        run: supabase functions deploy notify --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+        run: supabase functions deploy notify --yes --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
       - name: Nastavit plánovač (každých 15 minut volá notify)
         env:
           URL: ${{ vars.VITE_SUPABASE_URL }}
