@@ -23,6 +23,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Zkontrolovat nastavené proměnné
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          case "$URL" in https://*.supabase.co) ;; *) echo "VITE_SUPABASE_URL musí mít tvar https://KÓD.supabase.co (bez lomítka na konci), ne adresu dashboardu."; exit 1;; esac
+          case "$KEY" in sb_publishable_*|eyJ*) ;; *) echo "VITE_SUPABASE_ANON_KEY musí být Publishable key (začíná sb_publishable_)."; exit 1;; esac
       - run: npm ci
       - run: npm run build
         env:
