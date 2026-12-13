@@ -86,13 +86,22 @@ const base64 = (b: Uint8Array) => {
 export async function ziskejLogo(domena: string, stahni: Stahni = fetch): Promise<{ mime: string; data: string } | null> {
   const d = domenaObchodu(domena)
   if (!d) return null
-  const zaklad = new URL(`https://${d}/`)
   const adresy: string[] = []
-  try {
-    const stranka = await nacti(stahni, zaklad.href, MAX_HTML)
-    if (stranka && stranka.typ.includes('html')) adresy.push(...najdiIkony(new TextDecoder().decode(stranka.bytes), zaklad))
-  } catch { /* bez stránky zkusíme aspoň favicon.ico */ }
-  adresy.push(new URL('/favicon.ico', zaklad).href)
+  let zaklad = new URL(`https://${d}/`)
+  // Titulní stránka (nejdřív holá doména, pak s „www.“): z ní se přečtou odkazy na ikony.
+  for (const host of [d, `www.${d}`]) {
+    try {
+      const url = new URL(`https://${host}/`)
+      const stranka = await nacti(stahni, url.href, MAX_HTML)
+      if (stranka && stranka.typ.includes('html')) {
+        zaklad = url
+        adresy.push(...najdiIkony(new TextDecoder().decode(stranka.bytes), url))
+        break
+      }
+    } catch { /* zkusí se další varianta */ }
+  }
+  adresy.push(new URL('/favicon.ico', zaklad).href, new URL('/apple-touch-icon.png', zaklad).href)
+  if (zaklad.hostname === d) adresy.push(`https://www.${d}/favicon.ico`)
   for (const a of [...new Set(adresy)]) {
     try {
       const obr = await nacti(stahni, a, MAX_LOGO)
