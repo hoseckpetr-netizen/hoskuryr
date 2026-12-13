@@ -45,6 +45,7 @@ Krok A: sloučen a nasazen (PR 13).
 Krok C (čtení pošty v cloudu, probíhá): skript v Gmailu (Apps Script) každou minutu pošle nové e-maily funkci `precti-email` v Supabase, ta je přečte přes Claude Haiku 5.5 (bez nástrojů, jen text) a zapíše přes `ingest_event`. Nahradí naplánovanou úlohu na počítači. Provoz: asi 5 až 25 Kč měsíčně, v Console je limit 3 USD měsíčně a vypnuté auto-dobíjení.
 - C1 (napsáno): funkce `supabase/functions/precti-email` (ochrana heslem `INGEST_SECRET`, limity délky, už zpracované zprávy se přeskočí a neplatí se), migrace `20261217000000_cteni.sql` (práva role service_role, `ingest_heartbeat`), testy (`tests/ingest/cteni.sql`, `tests/precti-email/payload.test.ts`), workflow `Zkouška čtení e-mailů` (živý test na šesti vzorcích, stojí haléře).
 - C2 (napsáno): skript `docs/gmail-skript.gs` a návod `docs/GMAIL-SKRIPT.md`. Heslo a štítek se zadávají do Vlastností skriptu, ne do kódu.
+- Oprava (13. 12.): zápis e-mailů selhával chybou 403, protože role service_role neměla právo spustit pomocné funkce `ingest_event` (migrace `20261219000000_pomocne_funkce.sql`, test to nyní hlídá). Zprávy, které skript mezitím 3× zkusil, je třeba po opravě znovu načíst (smazat vlastnost `HOTOVO` a `POKUSY` ve skriptu).
 - C3 (čeká): zapnout nový postup, ověřit, vypnout starou úlohu na počítači, přepsat `docs/UKOL-PRO-CLAUDE.md`.
 
 ## Zbývá
