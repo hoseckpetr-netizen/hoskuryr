@@ -28,7 +28,7 @@ jobs:
       - name: Propojit s projektem
         run: supabase link --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
       - name: Nasadit migrace
-        run: supabase db push
+        run: supabase db push --remote
       - name: Kontrola – bez přihlášení nejde nic přečíst
         env:
           URL: ${{ vars.VITE_SUPABASE_URL }}
