@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../ui/Icon'
+import { Confirm } from '../ui/Confirm'
 import { ShopMark, Stage, isStage } from '../ui/Stage'
 import { Card, StatusChip } from '../ui/Parts'
 import { Bar } from '../ui/Bar'
@@ -22,6 +23,7 @@ export default function Detail() {
   const nav = useNavigate()
   const [full, setFull] = useState(false)
   const [picking, setPicking] = useState(false)
+  const [ask, setAsk] = useState<{ kind: 'smazat' } | { kind: 'slucit'; id: string; label: string } | null>(null)
   const s = id ? get(id) : undefined
 
   if (!s)
@@ -57,11 +59,12 @@ export default function Detail() {
   }
 
   const del = async () => {
-    if (window.confirm('Opravdu smazat tuto zásilku?') && (await remove(s.id))) nav(-1)
+    setAsk(null)
+    if (await remove(s.id)) nav(-1)
   }
 
-  const doMerge = async (otherId: string, label: string) => {
-    if (!window.confirm(`Sloučit „${label}“ do této zásilky? Druhá zásilka zmizí, její události se přesunou sem.`)) return
+  const doMerge = async (otherId: string) => {
+    setAsk(null)
     setPicking(false)
     if (await merge(s.id, otherId)) showToast('Zásilky sloučeny')
   }
@@ -211,13 +214,13 @@ export default function Detail() {
           <Icon name="merge" size={18} />
           Sloučit
         </button>
-        <button className="btn btn--danger" onClick={() => void del()}>
+        <button className="btn btn--danger" onClick={() => setAsk({ kind: 'smazat' })}>
           <Icon name="trash" size={18} />
           Smazat
         </button>
       </div>
 
-      {picking && (
+      {picking && !ask && (
         <div className="sheet" role="dialog" aria-modal="true" aria-label="Sloučit s jinou zásilkou">
           <div className="sheet__box">
             <header className="sheet__head">
@@ -230,7 +233,7 @@ export default function Detail() {
             {others.map((o) => {
               const label = `${o.shop} · ${itemsSummary(o.items)}`
               return (
-                <button key={o.id} className="arow" onClick={() => void doMerge(o.id, label)}>
+                <button key={o.id} className="arow" onClick={() => setAsk({ kind: 'slucit', id: o.id, label })}>
                   <span className="row__text">
                     <span className="row__l1">{label}</span>
                     <span className="row__l2">{o.carrier} · {STATUS_LABEL[o.status]}</span>
@@ -240,6 +243,26 @@ export default function Detail() {
             })}
           </div>
         </div>
+      )}
+
+      {ask?.kind === 'smazat' && (
+        <Confirm
+          danger
+          title="Smazat zásilku?"
+          text={`Zásilka „${s.shop}“ se smaže i s celým průběhem. Vrátit ji už nepůjde.`}
+          confirmLabel="Smazat"
+          onConfirm={() => void del()}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask?.kind === 'slucit' && (
+        <Confirm
+          title="Sloučit zásilky?"
+          text={`„${ask.label}“ se připojí k této zásilce. Druhá zásilka zmizí a její události se přesunou sem.`}
+          confirmLabel="Sloučit"
+          onConfirm={() => void doMerge(ask.id)}
+          onCancel={() => setAsk(null)}
+        />
       )}
 
       {full && (

@@ -36,6 +36,20 @@ export default function Overview() {
     s.status === 'k_vyzvednuti' ? (isOverdue(s.pickup_deadline) ? 0 : 1) : s.status === 'dorucuje_kuryr' ? 2 : s.status === 'na_ceste' ? 3 : 4
   const sorted = useMemo(() => [...shown].sort((a, b) => rank(a) - rank(b) || byDeadline(a, b)), [shown])
 
+  // Skupiny pod sebou (k vyzvednutí / na cestě / objednáno), mezi nimi jen mezera.
+  const skupina = (s: Shipment) => (s.status === 'k_vyzvednuti' ? 0 : s.status === 'na_ceste' || s.status === 'dorucuje_kuryr' ? 1 : 2)
+  const groups = useMemo(() => {
+    const out: Shipment[][] = []
+    let last = -1
+    for (const s of sorted) {
+      const g = skupina(s)
+      if (g !== last) out.push([])
+      out[out.length - 1].push(s)
+      last = g
+    }
+    return out
+  }, [sorted])
+
   const counters: { key: Group | 'vse'; label: string; n: number; icon?: StageKind }[] = [
     { key: 'vse', label: 'Vše', n: active.length },
     { key: 'k_vyzvednuti', label: 'K vyzvednutí', n: count('k_vyzvednuti'), icon: 'k_vyzvednuti' },
@@ -91,11 +105,15 @@ export default function Overview() {
       )}
 
       {sorted.length > 0 && (
-        <section className="card">
-          {sorted.map((s) => (
-            <ParcelRow key={s.id} s={s} onDone={done} onArchive={archive} />
+        <div className="groups">
+          {groups.map((g, i) => (
+            <section className="card" key={i}>
+              {g.map((s) => (
+                <ParcelRow key={s.id} s={s} onDone={done} onArchive={archive} />
+              ))}
+            </section>
           ))}
-        </section>
+        </div>
       )}
     </>
   )
