@@ -53,3 +53,5 @@ Krok C (čtení pošty v cloudu, probíhá): skript v Gmailu (Apps Script) každ
 - Fáze 7 (tmavý režim): hotovo v kódu. Přepínač v Nastavení → Vzhled (Podle zařízení / Světlý / Tmavý), černý obsidiánový vzhled. Ověřit na telefonu: po otevření aplikace přepnout všechny tři volby, zkontrolovat Přehled, Detail, Archiv a Nastavení.
 - Fáze 8 (ikony a štítky obchodů): hotovo v kódu. Loga obchodů zatím chybí, ukazují se štítky s písmenem; logo lze přidat souborem do `src/assets/obchody/` (README tam).
 - Fáze 9 (automatická loga): napsáno. Nová migrace `20261220000000_logo_obchodu.sql`, `logo.ts` ve funkci precti-email, tabulka `shop_logos`. Udělej ty: vlož aktualizovaný skript do Apps Scriptu (postup na konci `docs/GMAIL-SKRIPT.md`).
+- Opravy (14. 12.): sloučení zásilek v aplikaci nešlo (chybělo právo přepsat sloupec shipment_id u událostí; migrace `20261221000000_slouceni.sql`), potvrzení mazání a sloučení je nové okno ve stylu aplikace (`src/ui/Confirm.tsx`), skupiny v Přehledu jsou samostatné zaoblené tabulky, párování podle čísla objednávky nově bere i stejnou doménu obchodu, stahování loga má záložní zdroj (DuckDuckGo ikony, jen doména).
+

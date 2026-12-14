@@ -102,6 +102,8 @@ export async function ziskejLogo(domena: string, stahni: Stahni = fetch): Promis
   }
   adresy.push(new URL('/favicon.ico', zaklad).href, new URL('/apple-touch-icon.png', zaklad).href)
   if (zaklad.hostname === d) adresy.push(`https://www.${d}/favicon.ico`)
+  // Poslední záchrana, když web boty nepustí: veřejná služba ikon (dozví se jen doménu obchodu, ne kdo se ptá).
+  adresy.push(`https://icons.duckduckgo.com/ip3/${d}.ico`)
   for (const a of [...new Set(adresy)]) {
     try {
       const obr = await nacti(stahni, a, MAX_LOGO)
