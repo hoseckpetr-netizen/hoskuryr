@@ -4,7 +4,7 @@ import { useLogo } from '../data/logos'
 
 // Ikony průběhu zásilky: dvoubarevné (hlavní barva --a a akcent --b), na skleněném štítku
 // s odleskem. Barvy a sklo se řídí CSS (třída .stage), takže fungují ve světlém i tmavém režimu.
-export type StageKind = Status | 'pripomenuti'
+export type StageKind = Status | 'pripomenuti' | 'vse'
 
 const A = { fill: 'color-mix(in srgb, var(--a) 38%, transparent)', stroke: 'none' } as const
 const LA = { fill: 'none', stroke: 'var(--a)', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -63,6 +63,17 @@ const GLYPH: Record<StageKind, ReactElement> = {
       <path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4" {...LB} />
     </>
   ),
+  vse: (
+    <>
+      <rect x="4" y="4.5" width="16" height="4.4" rx="1.8" {...A} />
+      <rect x="4" y="10" width="16" height="4.4" rx="1.8" {...A} />
+      <rect x="4" y="15.5" width="16" height="4.4" rx="1.8" {...A} />
+      <path d="M4 6.7a1.8 1.8 0 0 1 1.8-1.8h12.4a1.8 1.8 0 0 1 1.8 1.8v0a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 6.7zM4 12.2A1.8 1.8 0 0 1 5.8 10.4h12.4A1.8 1.8 0 0 1 20 12.2v0a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 12.2zM4 17.7a1.8 1.8 0 0 1 1.8-1.8h12.4a1.8 1.8 0 0 1 1.8 1.8v0a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17.7z" {...LA} />
+      <circle cx="7.4" cy="6.7" r="1" {...B} />
+      <circle cx="7.4" cy="12.2" r="1" {...B} />
+      <circle cx="7.4" cy="17.7" r="1" {...B} />
+    </>
+  ),
   pripomenuti: (
     <>
       <path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z" {...A} />
@@ -81,6 +92,7 @@ const TONE: Record<StageKind, string> = {
   doruceno: 'done',
   zruseno: 'cancel',
   pripomenuti: 'warn',
+  vse: 'ordered',
 }
 
 export const isStage = (t: string): t is StageKind => t in GLYPH

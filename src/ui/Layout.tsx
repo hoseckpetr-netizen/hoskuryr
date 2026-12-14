@@ -28,9 +28,10 @@ export function Layout() {
   }, [pathname])
   const review = shipments.filter((s) => s.needs_review).length
   const root = pathname === '/' || pathname === '/archiv'
+  const dock = pathname !== '/nastaveni'
 
   return (
-    <div className="app">
+    <div className={`app${dock ? '' : ' app--nodock'}`}>
       {root && (
         <header className="top">
           <img className="top__logo only-light" src={`${base}logo/logo-vodorovne-svetle.svg`} alt="Hoškurýr" height={36} />
@@ -79,13 +80,14 @@ export function Layout() {
           )}
         </div>
       )}
+      {dock && (
       <nav className="dock" aria-label="Hlavní navigace">
         <NavLink to="/" end className="dock__item">
-          <Icon name="parcel" size={22} />
+          <Icon name="parcel" size={20} />
           <span>Přehled</span>
         </NavLink>
         <NavLink to="/archiv" className="dock__item">
-          <Icon name="archive" size={22} />
+          <Icon name="archive" size={20} />
           <span>Archiv</span>
         </NavLink>
         <NavLink to="/pridat" className="dock__add">
@@ -93,6 +95,7 @@ export function Layout() {
           Přidat
         </NavLink>
       </nav>
+      )}
     </div>
   )
 }
