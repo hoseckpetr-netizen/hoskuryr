@@ -10,7 +10,7 @@
   --edge: rgba(10,120,118,.14); --hi: rgba(255,255,255,.95); --shadow-soft: 0 2px 10px rgba(11,60,60,.08);
   --glow1: rgba(10,186,181,.30); --glow2: rgba(201,162,39,.14); --toast-bg: rgba(11,11,12,.84);
   --ic-fill: rgba(10,186,181,.28); --ic-gold: #C9A227;
-  --r: 14px; --r-card: 18px; --nav-h: 56px;
+  --r: 14px; --r-card: 18px; --nav-h: 44px;
 }
 /* Tmavý režim „obsidián“: čistě černé pozadí, atribut data-theme nastavuje index.html a src/lib/theme.ts */
 :root[data-theme='dark'] {
@@ -25,7 +25,7 @@
   --glow1: rgba(10,186,181,.20); --glow2: rgba(246,227,161,.06); --toast-bg: rgba(247,250,250,.9);
   --ic-fill: rgba(63,214,208,.3); --ic-gold: #F6E3A1;
 }
-.only-dark { display: none; }
+:root .only-dark { display: none; }
 :root[data-theme='dark'] .only-dark { display: block; }
 :root[data-theme='dark'] .only-light { display: none; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -374,3 +374,24 @@ a { color: var(--tiffany-text); }
 .btn--danger-fill { border: 0; background: var(--urgent); color: #fff; }
 [data-theme='dark'] .btn--danger-fill { color: #1A0505; }
 .sheet--confirm .sheet__box.confirm { background: var(--surface); }
+
+/* Horní počítadla: větší ikony, menší text */
+.counters { gap: 6px; }
+.counter { min-height: 58px; padding: 5px 4px 4px; gap: 1px; }
+.counter__n { gap: 6px; font-size: 16px; }
+.counter__l { font-size: 9.5px; letter-spacing: .1px; }
+.counter .stage { margin-right: 0; }
+.counter:not(.is-on) .counter__n { color: var(--ink); }
+
+/* Spodní lišta menší */
+.dock { gap: 6px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+.dock__item { font-size: 9.5px; gap: 0; }
+.dock__item.active::before { top: 3px; width: 18px; }
+.dock__add { padding: 0 16px; font-size: 12px; gap: 5px; }
+.app--nodock .main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+/* Nastavení: kompaktní karty s ikonami na skle */
+.card__head h2 { gap: 8px; }
+.card__head h2 .stage { box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--hi); }
+.srow b.is-bad { color: var(--urgent); }
+.srow__mail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }

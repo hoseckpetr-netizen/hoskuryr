@@ -43,12 +43,12 @@ export function DeadlineRing({ deadline }: { deadline: string }) {
   )
 }
 
-export function Card({ title, icon, count, tone, children }: { title: string; icon?: IconName; count?: string; tone?: string; children: ReactNode }) {
+export function Card({ title, icon, count, tone, tile, children }: { title: string; icon?: IconName; count?: string; tone?: string; tile?: boolean; children: ReactNode }) {
   return (
     <section className={`card${tone ? ` card--${tone}` : ''}`}>
       <header className="card__head">
         <h2>
-          {icon && <Icon name={icon} size={16} />}
+          {icon && (tile ? <span className="stage stage--ordered" style={{ ['--sz' as string]: '24px' }}><Icon name={icon} size={15} /></span> : <Icon name={icon} size={16} />)}
           {title}
         </h2>
         {count && <span className="card__count">{count}</span>}

@@ -51,7 +51,7 @@ export default function Overview() {
   }, [sorted])
 
   const counters: { key: Group | 'vse'; label: string; n: number; icon?: StageKind }[] = [
-    { key: 'vse', label: 'Vše', n: active.length },
+    { key: 'vse', label: 'Vše', n: active.length, icon: 'vse' },
     { key: 'k_vyzvednuti', label: 'K vyzvednutí', n: count('k_vyzvednuti'), icon: 'k_vyzvednuti' },
     { key: 'na_ceste', label: 'Na cestě', n: count('na_ceste'), icon: 'na_ceste' },
     { key: 'objednano', label: 'Objednáno', n: count('objednano'), icon: 'objednano' },
@@ -63,7 +63,7 @@ export default function Overview() {
         {counters.map((c) => (
           <button key={c.key} className={`counter${filter === c.key ? ' is-on' : ''}`} aria-pressed={filter === c.key} onClick={() => setFilter(c.key)}>
             <span className="counter__n">
-              {c.icon && <Stage kind={c.icon} size={20} />}
+              {c.icon && <Stage kind={c.icon} size={30} />}
               {c.n}
             </span>
             <span className="counter__l">{c.label}</span>

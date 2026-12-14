@@ -110,14 +110,13 @@ export default function Settings() {
     }
     setLastExport(now.toISOString())
   }
-  const exportOld = !lastExport || Date.now() - new Date(lastExport).getTime() > 30 * 24 * 3_600_000
 
   return (
     <>
       <Bar title="Nastavení" />
       {prefs && (
         <>
-          <Card title="Upozornění" icon="bell" count="Europe/Prague">
+          <Card title="Upozornění" icon="bell" tile>
             <div className="srow">
               <span>
                 Upozornění v tomto telefonu
@@ -158,14 +157,14 @@ export default function Settings() {
         </>
       )}
 
-      <Card title="Vzhled" icon="gear">
+      <Card title="Vzhled" icon="theme" tile>
         <Vzhledy />
       </Card>
 
-      <Card title="Pošta, data a účet" icon="gear">
+      <Card title="Pošta a data" icon="data" tile>
         <div className="srow">
           <span>Poslední čtení pošty</span>
-          <b>{lastReadText}</b>
+          <b className={stale ? 'is-bad' : ''}>{lastReadText}</b>
         </div>
         {stale && (
           <div className="warn">
@@ -176,20 +175,17 @@ export default function Settings() {
         <div className="srow"><span>Zkušební upozornění</span><button className="btn btn--ghost" disabled={busy || push !== 'on'} onClick={() => void test()}>Odeslat</button></div>
         <div className="srow">
           <span>
-            Export všech dat (JSON)
+            Export dat (JSON)
             <br />
             <span className="muted">{lastExport ? `Naposledy ${fmtDate(lastExport)}` : 'Zatím nestaženo'}</span>
           </span>
           <button className="btn btn--ghost" onClick={() => { exportJson(); showToast('Export stažen') }}><Icon name="download" size={18} />Exportovat</button>
         </div>
-        {exportOld && (
-          <div className="warn">
-            <Icon name="alert" size={16} />
-            Zálohu si stáhni aspoň jednou za měsíc. Bezplatná databáze se sama nezálohuje.
-          </div>
-        )}
+      </Card>
+
+      <Card title="Účet" icon="user" tile>
+        <div className="srow"><span className="srow__mail">{email}</span><button className="btn btn--ghost" onClick={() => void signOut()}>Odhlásit</button></div>
         <div className="srow"><span>Verze aplikace</span><span className="muted">{fmtDate(__BUILD__)} v {fmtTime(__BUILD__)}</span></div>
-        <div className="srow"><span>Přihlášen jako<br /><span className="muted">{email}</span></span><button className="btn btn--ghost" onClick={() => void signOut()}>Odhlásit</button></div>
       </Card>
     </>
   )
