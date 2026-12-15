@@ -26,6 +26,16 @@ begin
   else raise notice 'CHYBA sloučení: zásilek %, událostí %', n, ev; end if;
   if (select shop_domain from public.shipments where id = a) = 'sloucit.cz' then raise notice 'ok   sloučení doplní doménu obchodu';
   else raise notice 'CHYBA doména po sloučení'; end if;
+
+  -- sloučená zásilka je dál (k vyzvednutí) než ta, do které se slučuje (na cestě): vyhraje pokročilejší stav
+  insert into public.shipments (shop, source, status) values ('Stav A', 'manual', 'na_ceste') returning id into a;
+  insert into public.shipments (shop, source, status) values ('Stav B', 'manual', 'k_vyzvednuti') returning id into b;
+  perform set_config('request.jwt.claims', '{"role":"authenticated","email":"slouceni@example.com"}', true);
+  set local role authenticated;
+  perform public.merge_shipments(a, b);
+  reset role;
+  if (select status from public.shipments where id = a) = 'k_vyzvednuti' then raise notice 'ok   sloučení vezme pokročilejší stav';
+  else raise notice 'CHYBA stav po sloučení zůstal %', (select status from public.shipments where id = a); end if;
 end $$;
 
 -- Události zůstávají neměnné: jiný sloupec než shipment_id se přepsat nesmí.
